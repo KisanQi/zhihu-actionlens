@@ -281,17 +281,18 @@ async function handleRequest(req, res) {
     const maxChars = Number(process.env.MAX_INPUT_CHARS || 180);
     const sess = getSession(req);
 
-    // Check if user clicked one of the 3 zero-token instant presets
+    // Check if user clicked one of the 3 zero-token instant presets or demo partner
     const preset = body.presetId ? PRESET_SHOWCASES.find((p) => p.id === body.presetId) : null;
+    const isDemoPartner = Boolean(body.ignoreSession || (body.nickname && ['行动派猛人', '高共情搭子', '同款审慎派'].includes(body.nickname)));
     const dilemmaText = String(preset ? preset.dilemmaText : (body.dilemmaText || '')).slice(0, maxChars);
     const quickChoices = preset ? preset.quickChoices : (body.quickChoices || {});
-    const userFootprintTopics = sess?.publicUser?.recentTopics || [];
+    const userFootprintTopics = (!isDemoPartner && sess?.publicUser?.recentTopics) ? sess.publicUser.recentTopics : [];
     const behaviorTopics = preset
       ? preset.behaviorTopics
       : [...userFootprintTopics, ...(Array.isArray(body.behaviorTopics) ? body.behaviorTopics : [])];
 
-    // Presets NEVER burn paid LLM tokens (0ms, $0 cost!)
-    const llmCall = preset
+    // Presets & demo partners NEVER burn paid LLM tokens
+    const llmCall = (preset || isDemoPartner)
       ? null
       : createProtectedLLMCaller(getClientIp(req), runtimeStore.rateLimits, runtimeStore.cache);
 
@@ -312,7 +313,8 @@ async function handleRequest(req, res) {
     );
 
     const sliceId = crypto.randomBytes(5).toString('hex');
-    const ownerName = sess?.publicUser?.fullname?.replace(/（模拟知乎足迹）$/, '') || String(body.nickname || '匿名探索者').slice(0, 18);
+    const explicitNick = String(body.nickname || '').trim().slice(0, 18);
+    const ownerName = explicitNick || sess?.publicUser?.fullname?.replace(/（模拟知乎足迹）$/, '') || '匿名探索者';
 
     const savedSlice = {
       sliceId,

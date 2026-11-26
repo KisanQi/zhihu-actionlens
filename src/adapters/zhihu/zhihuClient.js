@@ -41,6 +41,7 @@ function stripHtmlTags(str = '') {
   return String(str)
     .replace(/<\/?em>/gi, '')
     .replace(/<[^>]+>/g, '')
+    .replace(/\[[\u4e00-\u9fa5a-zA-Z0-9_]{1,8}\]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

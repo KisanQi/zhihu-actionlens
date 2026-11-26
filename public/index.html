@@ -3,201 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>知势 ActionLens · 内耗病灶切片仪</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
-      <span class="brand-logo">知势</span>
-      <div class="brand-meta">
-        <h1 id="appTitle">知势 · 内耗病灶切片仪</h1>
-        <p id="appSubtitle">VIA 性格优势过载引擎 × 知乎真实人类破局处方</p>
-      </div>
-    </div>
-
-    <div class="auth-zone" id="authZone">
-      <!-- Populated dynamically by app.js -->
+  <!-- Masthead: mark left, one status button right -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="回到首页">
+        <span class="brand-mark">知势</span>
+        <span class="brand-sub">ActionLens</span>
+      </button>
+      <div class="auth-slot" id="authSlot"></div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Invite Banner (shown automatically when opened via ?invite=xxx) -->
-    <section class="invite-banner hidden" id="inviteBanner">
-      <div class="invite-banner-inner">
-        <span class="invite-pill">🤝 双人优势合盘邀请</span>
-        <p id="inviteBannerText">好友发来了他的【个人使用说明书】，花 15 秒生成你的切片，立即解锁你俩的配合与防雷指南！</p>
-      </div>
-    </section>
+  <!-- Invite strip (shown when opened via ?invite=xxx) -->
+  <div class="invite-strip" id="inviteBanner" hidden>
+    <div class="invite-inner">
+      <span class="invite-tag">合盘邀请</span>
+      <p id="inviteBannerText"></p>
+    </div>
+  </div>
 
-    <!-- VIEW 1: 10-Second Zero-Survey Entry Stage -->
-    <section id="entryView" class="view-section">
-      <div class="hero-intro">
-        <span class="contest-badge" id="contestBadge">知乎黑客松 S3 · 湾区共创季参赛原型</span>
-        <h2>免填百道枯燥量表，<span>30 秒切出你真正的内耗病灶</span></h2>
-        <p class="hero-desc">
-          积极心理学发现：大多数卡壳并不是因为懒或能力差，而是你最强的那项<strong>性格优势用力过猛（Overuse）</strong>，锁死了对立面的破局优势。连接知乎足迹或点选下方处境，获取<strong>结构化病灶切片 + 知乎真实过来人破局处方</strong>。
-        </p>
+  <main id="main" class="page">
+    <!-- STAGE 1 · Optical Slice Desk -->
+    <section id="entryView" class="stage stage-entry" aria-labelledby="entryTitle">
+      <div class="entry-head">
+        <p class="meta-line"><span class="mono">VIA-24 · OPTIMAL-USE</span><span class="meta-sep" aria-hidden="true"></span><span id="appSubtitle">VIA 性格优势过载引擎 × 知乎真实人类破局处方</span></p>
+        <h1 id="entryTitle" class="display">卡住你的，往往是你<em>最强的那项优势</em>用力过猛了。</h1>
+        <p class="premise">写下一件眼下最耗电的事，30 秒切出哪项优势过载、哪项被锁死，再附上知乎过来人的破局经验。</p>
       </div>
 
-      <!-- Instant 0.1s Presets for Judges & Quick Visitors -->
-      <div class="block-card">
-        <div class="section-head">
-          <div>
-            <span class="step-tag">极速体验 · 0 等待</span>
-            <h3>评委 / 访客一键秒开：挑一个最眼熟的卡壳瞬间</h3>
-          </div>
-          <span class="subtle-hint">点击任意卡片，0.2 秒直出完整诊断与知乎处方</span>
-        </div>
-        <div class="preset-grid" id="presetGrid"></div>
-      </div>
-
-      <!-- Custom 15-Second Slice Builder -->
-      <div class="block-card custom-slice-card">
-        <div class="section-head">
-          <div>
-            <span class="step-tag">专属定制切片 · 15 秒</span>
-            <h3>切一刀我眼下真实的纠结处境</h3>
-          </div>
-          <div class="footprint-indicator" id="footprintIndicator">未连接知乎足迹（可点右上角一键载入）</div>
+      <div class="desk" id="desk">
+        <div class="desk-strip">
+          <span class="desk-strip-label">一键载入典型切片标本</span>
+          <div class="specimen-row" id="presetGrid" role="list"></div>
         </div>
 
-        <div class="form-group">
-          <label for="dilemmaInput">1. 一句话写下你眼下最卡、最纠结或最耗电的一件事（选填，越具体越准）</label>
-          <div class="textarea-wrap">
-            <textarea
-              id="dilemmaInput"
-              maxlength="180"
-              rows="2"
-              placeholder="例如：离截止只剩一周，我还在同时对比四五个方案迟迟不敢动手写第一版代码…"
-            ></textarea>
-            <span class="char-counter" id="charCounter">0 / 180</span>
+        <div class="desk-body">
+          <div class="field">
+            <div class="field-head">
+              <label for="dilemmaInput" class="field-label">你眼下最卡的一件事</label>
+              <button type="button" class="footprint-link" id="footprintIndicator">未连接知乎足迹 · 连接</button>
+            </div>
+            <div class="textarea-shell">
+              <textarea id="dilemmaInput" maxlength="180" rows="3"
+                placeholder="例如：离截止只剩一周，我还在同时对比四五个方案，迟迟不敢动手写第一版代码。"></textarea>
+              <span class="char-counter mono" id="charCounter" aria-live="polite">000 / 180</span>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label>2. 直觉快选 3 个更像你的日常反应（免做长问卷）</label>
-          <div class="micro-questions" id="microQuestionsBox"></div>
-        </div>
-
-        <div class="submit-row">
-          <div class="nickname-box">
-            <label for="nicknameInput">署名昵称（用于生成说明书与合盘）：</label>
-            <input type="text" id="nicknameInput" maxlength="16" placeholder="如：深大夜航船" />
+          <div class="calib" id="calibDeck">
+            <div class="calib-head">
+              <span class="field-label">直觉校准 <span class="optional">选填</span></span>
+              <div class="calib-steps" id="calibSteps" role="tablist" aria-label="校准题目"></div>
+              <span class="calib-count mono" id="calibCount">已校准 0/3</span>
+            </div>
+            <div class="calib-viewport">
+              <div class="calib-track" id="microQuestionsBox"></div>
+            </div>
           </div>
-          <button type="button" class="primary-cta" id="runDiagnoseBtn">
-            ⚡ 立即生成 30 秒病灶切片
-          </button>
+
+          <div class="desk-foot">
+            <div class="nick-field">
+              <label for="nicknameInput" class="field-label">署名</label>
+              <input type="text" id="nicknameInput" maxlength="16" placeholder="用于说明书与合盘，如：深大夜航船" autocomplete="nickname" />
+            </div>
+            <button type="button" class="btn-primary" id="runDiagnoseBtn">
+              <span class="btn-label">切开病灶</span>
+              <span class="btn-kbd mono" aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: 30-Second Aha Result Stage (Core A + Lightweight B Hook) -->
-    <section id="resultView" class="view-section hidden">
-      <div class="result-toolbar">
-        <button type="button" class="ghost-btn" id="backToEntryBtn">← 重新切一刀 / 换个处境</button>
-        <div class="engine-tags">
-          <span class="meta-pill" id="engineModeBadge">VIA Optimal-Use 引擎</span>
-          <span class="meta-pill" id="zhihuSourceBadge">知乎处方源</span>
+    <!-- STAGE 2 · Result -->
+    <section id="resultView" class="stage stage-result" aria-labelledby="diagnosisHeadline" hidden>
+      <div class="result-bar">
+        <button type="button" class="btn-text" id="backToEntryBtn">← 重新切一刀</button>
+        <div class="result-meta mono">
+          <span id="sliceIdLabel">SLICE // ——</span>
+          <span id="engineModeBadge"></span>
+          <span id="zhihuSourceBadge"></span>
         </div>
       </div>
 
-      <!-- Hero Diagnosis Card -->
-      <div class="diagnosis-hero-card" id="diagnosisHeroCard">
-        <div class="mascot-stage" id="mascotStage">
-          <div class="mascot-frame" id="mascotFrame"></div>
-          <p class="mascot-caption" id="mascotCaption"></p>
-        </div>
+      <!-- Diagnosis hero -->
+      <div class="dx">
+        <figure class="specimen-window" id="mascotStage">
+          <div class="specimen-frame" id="mascotFrame"></div>
+          <figcaption class="specimen-caption" id="mascotCaption"></figcaption>
+        </figure>
 
-        <div class="diagnosis-core">
-          <div class="conflict-pills" id="conflictPills"></div>
-          <h2 class="diagnosis-headline" id="diagnosisHeadline"></h2>
-          <p class="diagnosis-mechanism" id="diagnosisMechanism"></p>
+        <div class="dx-copy">
+          <p class="dx-owner mono" id="ownerLabel"></p>
+          <h2 class="dx-headline" id="diagnosisHeadline"></h2>
+          <p class="dx-mechanism" id="diagnosisMechanism"></p>
 
-          <div class="rx-action-box">
-            <div class="rx-label">⚡ 今晚 15 分钟反直觉破局微动作</div>
+          <div class="rx-ticket">
+            <div class="rx-ticket-head">
+              <span class="rx-ticket-title">15 分钟反直觉破局微动作</span>
+              <span class="rx-ticket-time mono">15:00</span>
+            </div>
             <p id="counterIntuitiveRx"></p>
           </div>
         </div>
       </div>
 
-      <!-- Two-Column Middle: VIA Top 5 Spectrum + Shareable Personal Operating Manual -->
-      <div class="dual-column-grid">
-        <div class="block-card">
+      <!-- Tension gauge -->
+      <div class="gauge" id="tensionGauge" aria-labelledby="gaugeTitle">
+        <div class="gauge-head">
+          <h3 id="gaugeTitle" class="section-title">优势张力计</h3>
+          <span class="gauge-readout mono" id="gaugeReadout"></span>
+          <button type="button" class="btn-ghost btn-sm" id="gaugeUnlockBtn" aria-pressed="false">按下破局键</button>
+        </div>
+        <div class="gauge-ends">
+          <div class="gauge-end gauge-end-over" id="gaugeOverLabel"></div>
+          <div class="gauge-end gauge-end-lock" id="gaugeLockLabel"></div>
+        </div>
+        <div class="gauge-rail" id="gaugeRail">
+          <div class="gauge-ticks" id="gaugeTicks" aria-hidden="true"></div>
+          <div class="gauge-rope" aria-hidden="true"></div>
+          <div class="gauge-pull" id="gaugePull" aria-hidden="true"></div>
+          <div class="gauge-center" aria-hidden="true"></div>
+          <div class="gauge-carrier" id="gaugeCarrier"><span class="gauge-knot"></span></div>
+        </div>
+        <p class="gauge-note" id="gaugeNote"></p>
+      </div>
+
+      <!-- Spectrum + manual -->
+      <div class="spec-grid">
+        <div class="spectrum">
           <div class="section-head">
-            <div>
-              <span class="step-tag">底层 VIA 信号剖面</span>
-              <h3>你的前 5 项活跃优势光谱</h3>
-            </div>
-            <span class="subtle-hint">标红项为当前“用力过猛”病灶源</span>
+            <h3 class="section-title">前 5 项活跃优势光谱</h3>
+            <span class="section-meta">红色为当前过载源</span>
           </div>
-          <div class="spectrum-list" id="spectrumList"></div>
+          <ol class="spectrum-list" id="spectrumList"></ol>
+          <p class="spectrum-detail" id="spectrumDetail" aria-live="polite">悬停或聚焦任一优势查看所属美德与状态。</p>
         </div>
 
-        <div class="block-card manual-card-wrap">
+        <div class="manual">
           <div class="section-head">
-            <div>
-              <span class="step-tag">体面社交名片 · 可直接晒</span>
-              <h3 id="manualTitle">我的个人使用说明书</h3>
-            </div>
+            <h3 class="section-title" id="manualTitle">个人使用说明书</h3>
           </div>
-          <div class="manual-sheet" id="manualSheet"></div>
+          <div class="tag-stage" id="tagStage">
+            <article class="spec-tag" id="manualCard">
+              <div class="spec-tag-top">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <span class="mono tag-serial" id="manualSerial">NO. ——</span>
+              </div>
+              <dl class="manual-sheet" id="manualSheet"></dl>
+              <div class="tag-perf" aria-hidden="true"></div>
+              <div class="spec-tag-foot mono" id="manualFoot">VIA OPTIMAL-USE · ACTIONLENS</div>
+            </article>
+          </div>
           <div class="manual-actions">
-            <button type="button" class="secondary-btn" id="downloadPosterBtn">🖼️ 保存高清说明书卡片 (PNG)</button>
-            <button type="button" class="ghost-btn" id="copyManualTextBtn">📋 复制说明书文案</button>
+            <button type="button" class="btn-ink" id="downloadPosterBtn">保存 PNG</button>
+            <button type="button" class="btn-ghost" id="copyManualTextBtn">复制文案</button>
           </div>
         </div>
       </div>
 
-      <!-- Zhihu Real Human Prescriptions (Core Ecosystem Moat!) -->
-      <div class="block-card zhihu-rx-section">
+      <!-- Zhihu prescriptions -->
+      <section class="rx-index" aria-labelledby="rxTitle">
         <div class="section-head">
-          <div>
-            <span class="step-tag zhihu-blue-tag">知乎真实人类经验处方 · 拒绝 AI 空洞鸡汤</span>
-            <h3>看看知乎上同款优势卡点的过来人，当年是怎么破局的</h3>
-          </div>
-          <span class="subtle-hint">按答主权威等级与高赞共鸣优先排序，点击直达知乎原文</span>
+          <h3 class="section-title" id="rxTitle">知乎真实过来人破局处方</h3>
+          <span class="section-meta">按答主权威等级与赞同数排序</span>
         </div>
-        <div class="prescriptions-grid" id="prescriptionsGrid"></div>
-      </div>
+        <div class="rx-columns" id="prescriptionsGrid"></div>
+      </section>
 
-      <!-- Lightweight B Hook: Dual-Profile Chemistry & Friction Matcher -->
-      <div class="block-card dual-hook-card" id="dualHookCard">
-        <div class="dual-hook-content">
+      <!-- Dual chemistry -->
+      <section class="dual" id="dualHookCard" aria-labelledby="dualTitle">
+        <div class="dual-intro">
           <div>
-            <span class="step-tag accent-purple-tag">双人优势化学反应 · 协作与亲密关系防内耗</span>
-            <h3>想知道谁能帮你解锁被压抑的优势？测测双人合盘！</h3>
-            <p>发给队友、合伙人或伴侣，5 秒算出你俩谁踩油门、谁控方向盘，以及高压下最容易在哪件事上互掐。</p>
+            <h3 class="section-title" id="dualTitle">双人优势化学反应合盘</h3>
+            <p class="dual-lede">发给队友、合伙人或伴侣。对方切完自己的切片，就能看到你俩谁踩油门、谁握方向盘，以及高压下最容易在哪件事上互掐。</p>
           </div>
-          <div class="dual-hook-btns">
-            <button type="button" class="primary-cta purple-cta" id="copyInviteLinkBtn">
-              🔗 复制我的专属合盘邀请链接
-            </button>
-            <div class="instant-demo-match">
-              <span>评委单人秒测合盘：</span>
-              <button type="button" class="chip-btn" data-partner-preset="preset_builder_fast">⚡ 与「行动派猛人」合盘</button>
-              <button type="button" class="chip-btn" data-partner-preset="preset_empath">🤝 与「高共情搭子」合盘</button>
-              <button type="button" class="chip-btn" data-partner-preset="preset_collector">🧠 与「同款审慎派」合盘</button>
-            </div>
+          <button type="button" class="btn-primary" id="copyInviteLinkBtn">
+            <span class="btn-label">复制合盘邀请链接</span>
+          </button>
+        </div>
+        <div class="dual-demo">
+          <span class="dual-demo-label">或直接与示例搭档合盘</span>
+          <div class="dual-demo-btns">
+            <button type="button" class="chip" data-partner-preset="preset_builder_fast">行动派猛人</button>
+            <button type="button" class="chip" data-partner-preset="preset_empath">高共情搭子</button>
+            <button type="button" class="chip" data-partner-preset="preset_collector">同款审慎派</button>
           </div>
         </div>
-
-        <!-- Dual Match Result Container -->
-        <div class="dual-match-result hidden" id="dualMatchResult"></div>
-      </div>
+        <div class="dual-result" id="dualMatchResult" hidden></div>
+      </section>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-foot">
+    <p class="mono" id="contestBadge"></p>
     <p id="ipComplianceNote"></p>
   </footer>
 
-  <!-- Toast notification -->
-  <div class="toast hidden" id="toast"></div>
+  <!-- Connect footprint dialog -->
+  <dialog class="sheet" id="authDialog" aria-labelledby="authDialogTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="authDialogTitle">连接知乎足迹</h2>
+        <button type="button" class="sheet-close" id="authDialogClose" aria-label="关闭">×</button>
+      </div>
+      <div id="authDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Slice scan overlay -->
+  <div class="scan" id="sliceOverlay" aria-hidden="true">
+    <div class="scan-line"></div>
+    <div class="scan-readout">
+      <span class="mono">VIA-24 · SLICING</span>
+      <span>正在切开优势冲突结构</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/app.js"></script>
 </body>
