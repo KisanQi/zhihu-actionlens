@@ -1,0 +1,22 @@
+{
+  "name": "zhihu-via-actionlens",
+  "version": "1.0.0",
+  "description": "知势 ActionLens — 基于 VIA 性格优势过载模型与知乎真实经验的内耗切片仪 & 双人合盘说明书",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke_test.js"
+  },
+  "keywords": [
+    "zhihu-hackathon-s3",
+    "via-character-strengths",
+    "positive-psychology",
+    "kanshan"
+  ],
+  "private": true
+}
