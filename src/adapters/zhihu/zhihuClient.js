@@ -72,7 +72,7 @@ async function searchZhihuPrescriptions(queries = [], stateMood = 'default', cac
     const resp = await fetchWithTimeout(url.toString(), {
       method: 'GET',
       headers: getZhihuHeaders(accessSecret),
-    }, 4000);
+    }, 6500);
 
     const body = await resp.json();
     if (body && body.Code === 0 && body.Data && Array.isArray(body.Data.Items) && body.Data.Items.length > 0) {
