@@ -2,233 +2,337 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <title>知势 ActionLens · 内耗病灶切片仪</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#09090b" />
+  <title>知势 ActionLens</title>
+  <link rel="stylesheet" href="/lens.css" />
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+<body data-scene="portal">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <!-- Masthead: mark left, one status button right -->
-  <header class="masthead">
-    <div class="masthead-inner">
-      <button type="button" class="brand" id="brandHomeBtn" aria-label="回到首页">
-        <span class="brand-mark">知势</span>
-        <span class="brand-sub">ActionLens</span>
-      </button>
-      <div class="auth-slot" id="authSlot"></div>
-    </div>
+  <header class="chrome">
+    <button type="button" class="brand" id="brandBtn" aria-label="回到入口">
+      <span class="brand-zh">知势</span>
+      <span class="brand-en">ActionLens</span>
+    </button>
+    <ol class="progress" id="progress" aria-label="进度">
+      <li data-step="focus"><span>对焦</span></li>
+      <li data-step="develop"><span>显影</span></li>
+      <li data-step="read"><span>读片</span></li>
+    </ol>
+    <button type="button" class="footprint" id="footprintBtn" hidden>
+      <span class="footprint-dot" aria-hidden="true"></span>
+      <span class="footprint-label" id="footprintLabel">知乎足迹</span>
+    </button>
   </header>
 
-  <!-- Invite strip (shown when opened via ?invite=xxx) -->
-  <div class="invite-strip" id="inviteBanner" hidden>
-    <div class="invite-inner">
-      <span class="invite-tag">合盘邀请</span>
-      <p id="inviteBannerText"></p>
-    </div>
-  </div>
+  <main id="stage">
 
-  <main id="main" class="page">
-    <!-- STAGE 1 · Optical Slice Desk -->
-    <section id="entryView" class="stage stage-entry" aria-labelledby="entryTitle">
-      <div class="entry-head">
-        <p class="meta-line"><span class="mono">VIA-24 · OPTIMAL-USE</span><span class="meta-sep" aria-hidden="true"></span><span id="appSubtitle">VIA 性格优势过载引擎 × 知乎真实人类破局处方</span></p>
-        <h1 id="entryTitle" class="display">卡住你的，往往是你<em>最强的那项优势</em>用力过猛了。</h1>
-        <p class="premise">写下一件眼下最耗电的事，30 秒切出哪项优势过载、哪项被锁死，再附上知乎过来人的破局经验。</p>
+    <!-- ── 0 · PORTAL ─────────────────────────────── -->
+    <section class="scene scene-portal" id="scene-portal" aria-labelledby="portalTitle">
+      <div class="portal-copy">
+        <p class="portal-invite" id="portalInvite" hidden></p>
+        <h1 class="portal-title" id="portalTitle" data-rise>
+          <span class="line">卡住你的，</span><span class="line">是你<em>最亮</em>的那束光。</span>
+        </h1>
+        <p class="portal-sub" data-rise>聪明又努力的人会内耗，多半是某项性格优势用力过猛，把真正能破局的另一项压进了暗处。</p>
+        <button type="button" class="enter" id="enterBtn" data-rise>
+          <span class="enter-iris" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="enter-label">开始对焦</span>
+        </button>
       </div>
+      <p class="portal-foot" id="portalFoot"></p>
+    </section>
 
-      <div class="desk" id="desk">
-        <div class="desk-strip">
-          <span class="desk-strip-label">一键载入典型切片标本</span>
-          <div class="specimen-row" id="presetGrid" role="list"></div>
+    <!-- ── 1 · CHOOSE A PATH ───────────────────────── -->
+    <section class="scene scene-flow" id="scene-path" aria-labelledby="pathTitle" hidden>
+      <div class="flow">
+        <p class="kicker" data-rise><span class="mono">01</span>选择对焦方式</p>
+        <h2 class="flow-title" id="pathTitle" data-rise>你想怎么开始？</h2>
+        <div class="paths">
+          <button type="button" class="path" data-path="moment" data-rise>
+            <span class="path-letter mono">A</span>
+            <span class="path-name">认领一个瞬间</span>
+            <span class="path-desc">三个高频卡点，挑最像你的那一个。不用打字。</span>
+            <span class="path-meta mono">≈ 5 秒</span>
+          </button>
+          <button type="button" class="path" data-path="voice" data-rise>
+            <span class="path-letter mono">B</span>
+            <span class="path-name">说出你的卡点</span>
+            <span class="path-desc">写一句眼下最耗电的事，再凭直觉答三道二选一。</span>
+            <span class="path-meta mono">≈ 40 秒</span>
+          </button>
         </div>
+        <button type="button" class="back" data-back="portal" data-rise>← 回到入口</button>
+      </div>
+    </section>
 
-        <div class="desk-body">
-          <div class="field">
-            <div class="field-head">
-              <label for="dilemmaInput" class="field-label">你眼下最卡的一件事</label>
-              <button type="button" class="footprint-link" id="footprintIndicator">未连接知乎足迹 · 连接</button>
-            </div>
-            <div class="textarea-shell">
-              <textarea id="dilemmaInput" maxlength="180" rows="3"
-                placeholder="例如：离截止只剩一周，我还在同时对比四五个方案，迟迟不敢动手写第一版代码。"></textarea>
-              <span class="char-counter mono" id="charCounter" aria-live="polite">000 / 180</span>
-            </div>
-          </div>
+    <!-- ── 1A · MOMENTS ────────────────────────────── -->
+    <section class="scene scene-flow" id="scene-moment" aria-labelledby="momentTitle" hidden>
+      <div class="flow flow-wide">
+        <p class="kicker" data-rise><span class="mono">02</span>认领一个瞬间</p>
+        <h2 class="flow-title" id="momentTitle" data-rise>哪一幕最像最近的你？</h2>
+        <div class="moments" id="moments"></div>
+        <button type="button" class="back" data-back="path" data-rise>← 换一种方式</button>
+      </div>
+    </section>
 
-          <div class="calib" id="calibDeck">
-            <div class="calib-head">
-              <span class="field-label">直觉校准 <span class="optional">选填</span></span>
-              <div class="calib-steps" id="calibSteps" role="tablist" aria-label="校准题目"></div>
-              <span class="calib-count mono" id="calibCount">已校准 0/3</span>
-            </div>
-            <div class="calib-viewport">
-              <div class="calib-track" id="microQuestionsBox"></div>
-            </div>
+    <!-- ── 1B · VOICE ──────────────────────────────── -->
+    <section class="scene scene-flow" id="scene-voice" aria-labelledby="voiceTitle" hidden>
+      <div class="flow">
+        <p class="kicker" data-rise><span class="mono">02</span>倾诉</p>
+        <h2 class="flow-title" id="voiceTitle" data-rise>眼下最耗电的一件事是？</h2>
+        <div class="voice" data-rise>
+          <textarea id="voiceInput" maxlength="180" rows="3" aria-labelledby="voiceTitle"
+            placeholder="比如：离截止只剩一周，我还在对比四五个方案，迟迟不敢写第一版。"></textarea>
+          <div class="voice-rule" aria-hidden="true"><i id="voiceMeter"></i></div>
+          <div class="voice-meta">
+            <span id="voiceHint">一两句就够，越具体越准。</span>
+            <span class="mono" id="voiceCount">0 / 180</span>
           </div>
-
-          <div class="desk-foot">
-            <div class="nick-field">
-              <label for="nicknameInput" class="field-label">署名</label>
-              <input type="text" id="nicknameInput" maxlength="16" placeholder="用于说明书与合盘，如：深大夜航船" autocomplete="nickname" />
-            </div>
-            <button type="button" class="btn-primary" id="runDiagnoseBtn">
-              <span class="btn-label">切开病灶</span>
-              <span class="btn-kbd mono" aria-hidden="true">→</span>
-            </button>
-          </div>
+        </div>
+        <div class="borrow" id="borrow" data-rise></div>
+        <div class="flow-actions" data-rise>
+          <button type="button" class="back" data-back="path">← 换一种方式</button>
+          <button type="button" class="next" id="voiceNext" disabled>继续 <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2 · Result -->
-    <section id="resultView" class="stage stage-result" aria-labelledby="diagnosisHeadline" hidden>
-      <div class="result-bar">
-        <button type="button" class="btn-text" id="backToEntryBtn">← 重新切一刀</button>
-        <div class="result-meta mono">
-          <span id="sliceIdLabel">SLICE // ——</span>
-          <span id="engineModeBadge"></span>
-          <span id="zhihuSourceBadge"></span>
+    <!-- ── 1B · CALIBRATION ────────────────────────── -->
+    <section class="scene scene-flow" id="scene-calib" aria-labelledby="calibPrompt" hidden>
+      <div class="flow flow-wide">
+        <p class="kicker" data-rise><span class="mono">03</span>直觉校准<span class="kicker-count mono" id="calibCount">1 / 3</span></p>
+        <div class="calib" data-rise>
+          <h2 class="flow-title calib-prompt" id="calibPrompt"></h2>
+          <div class="calib-options" id="calibOptions"></div>
+        </div>
+        <div class="flow-actions" data-rise>
+          <button type="button" class="back" id="calibBack">← 上一步</button>
+          <div class="calib-dots" id="calibDots" aria-hidden="true"></div>
+          <button type="button" class="skip" id="calibSkip">跳过这题</button>
         </div>
       </div>
+    </section>
 
-      <!-- Diagnosis hero -->
-      <div class="dx">
-        <figure class="specimen-window" id="mascotStage">
-          <div class="specimen-frame" id="mascotFrame"></div>
-          <figcaption class="specimen-caption" id="mascotCaption"></figcaption>
-        </figure>
-
-        <div class="dx-copy">
-          <p class="dx-owner mono" id="ownerLabel"></p>
-          <h2 class="dx-headline" id="diagnosisHeadline"></h2>
-          <p class="dx-mechanism" id="diagnosisMechanism"></p>
-
-          <div class="rx-ticket">
-            <div class="rx-ticket-head">
-              <span class="rx-ticket-title">15 分钟反直觉破局微动作</span>
-              <span class="rx-ticket-time mono">15:00</span>
-            </div>
-            <p id="counterIntuitiveRx"></p>
-          </div>
+    <!-- ── 1C · SIGN ───────────────────────────────── -->
+    <section class="scene scene-flow" id="scene-sign" aria-labelledby="signTitle" hidden>
+      <div class="flow flow-center">
+        <p class="kicker" data-rise><span class="mono" id="signStep">03</span>署名</p>
+        <h2 class="flow-title" id="signTitle" data-rise>最后，给这张底片署个名。</h2>
+        <div class="sign" data-rise>
+          <input type="text" id="signInput" maxlength="16" autocomplete="nickname" placeholder="比如：深大夜航船" aria-labelledby="signTitle" />
+          <p class="sign-note">会印在你的使用说明书和双人合盘上，不填就叫「匿名探索者」。</p>
         </div>
-      </div>
-
-      <!-- Tension gauge -->
-      <div class="gauge" id="tensionGauge" aria-labelledby="gaugeTitle">
-        <div class="gauge-head">
-          <h3 id="gaugeTitle" class="section-title">优势张力计</h3>
-          <span class="gauge-readout mono" id="gaugeReadout"></span>
-          <button type="button" class="btn-ghost btn-sm" id="gaugeUnlockBtn" aria-pressed="false">按下破局键</button>
-        </div>
-        <div class="gauge-ends">
-          <div class="gauge-end gauge-end-over" id="gaugeOverLabel"></div>
-          <div class="gauge-end gauge-end-lock" id="gaugeLockLabel"></div>
-        </div>
-        <div class="gauge-rail" id="gaugeRail">
-          <div class="gauge-ticks" id="gaugeTicks" aria-hidden="true"></div>
-          <div class="gauge-rope" aria-hidden="true"></div>
-          <div class="gauge-pull" id="gaugePull" aria-hidden="true"></div>
-          <div class="gauge-center" aria-hidden="true"></div>
-          <div class="gauge-carrier" id="gaugeCarrier"><span class="gauge-knot"></span></div>
-        </div>
-        <p class="gauge-note" id="gaugeNote"></p>
-      </div>
-
-      <!-- Spectrum + manual -->
-      <div class="spec-grid">
-        <div class="spectrum">
-          <div class="section-head">
-            <h3 class="section-title">前 5 项活跃优势光谱</h3>
-            <span class="section-meta">红色为当前过载源</span>
-          </div>
-          <ol class="spectrum-list" id="spectrumList"></ol>
-          <p class="spectrum-detail" id="spectrumDetail" aria-live="polite">悬停或聚焦任一优势查看所属美德与状态。</p>
-        </div>
-
-        <div class="manual">
-          <div class="section-head">
-            <h3 class="section-title" id="manualTitle">个人使用说明书</h3>
-          </div>
-          <div class="tag-stage" id="tagStage">
-            <article class="spec-tag" id="manualCard">
-              <div class="spec-tag-top">
-                <span class="tag-hole" aria-hidden="true"></span>
-                <span class="mono tag-serial" id="manualSerial">NO. ——</span>
-              </div>
-              <dl class="manual-sheet" id="manualSheet"></dl>
-              <div class="tag-perf" aria-hidden="true"></div>
-              <div class="spec-tag-foot mono" id="manualFoot">VIA OPTIMAL-USE · ACTIONLENS</div>
-            </article>
-          </div>
-          <div class="manual-actions">
-            <button type="button" class="btn-ink" id="downloadPosterBtn">保存 PNG</button>
-            <button type="button" class="btn-ghost" id="copyManualTextBtn">复制文案</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Zhihu prescriptions -->
-      <section class="rx-index" aria-labelledby="rxTitle">
-        <div class="section-head">
-          <h3 class="section-title" id="rxTitle">知乎真实过来人破局处方</h3>
-          <span class="section-meta">按答主权威等级与赞同数排序</span>
-        </div>
-        <div class="rx-columns" id="prescriptionsGrid"></div>
-      </section>
-
-      <!-- Dual chemistry -->
-      <section class="dual" id="dualHookCard" aria-labelledby="dualTitle">
-        <div class="dual-intro">
-          <div>
-            <h3 class="section-title" id="dualTitle">双人优势化学反应合盘</h3>
-            <p class="dual-lede">发给队友、合伙人或伴侣。对方切完自己的切片，就能看到你俩谁踩油门、谁握方向盘，以及高压下最容易在哪件事上互掐。</p>
-          </div>
-          <button type="button" class="btn-primary" id="copyInviteLinkBtn">
-            <span class="btn-label">复制合盘邀请链接</span>
+        <div class="flow-actions flow-actions-center" data-rise>
+          <button type="button" class="back" id="signBack">← 上一步</button>
+          <button type="button" class="develop-btn" id="developBtn">
+            <span class="develop-btn-dot" aria-hidden="true"></span>显影
           </button>
         </div>
-        <div class="dual-demo">
-          <span class="dual-demo-label">或直接与示例搭档合盘</span>
-          <div class="dual-demo-btns">
-            <button type="button" class="chip" data-partner-preset="preset_builder_fast">行动派猛人</button>
-            <button type="button" class="chip" data-partner-preset="preset_empath">高共情搭子</button>
-            <button type="button" class="chip" data-partner-preset="preset_collector">同款审慎派</button>
+      </div>
+    </section>
+
+    <!-- ── 2 · DEVELOP ─────────────────────────────── -->
+    <section class="scene scene-develop" id="scene-develop" aria-live="polite" hidden>
+      <div class="develop">
+        <p class="develop-pct mono"><span id="developPct">00</span><small>%</small></p>
+        <ol class="develop-log" id="developLog">
+          <li>测光：读取你的处境</li>
+          <li>定位过曝的那项优势</li>
+          <li>寻找被压进暗处的那一项</li>
+          <li>检索知乎过来人的真实经验</li>
+          <li>冲印你的个人使用说明书</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── 3 · REPORT ──────────────────────────────── -->
+    <section class="scene scene-report" id="scene-report" hidden>
+      <nav class="rail" aria-label="章节">
+        <a href="#ch-expose" data-ch="ch-expose"><span class="mono">00</span>曝光</a>
+        <a href="#ch-why" data-ch="ch-why"><span class="mono">01</span>成因</a>
+        <a href="#ch-balance" data-ch="ch-balance"><span class="mono">02</span>补光</a>
+        <a href="#ch-spectrum" data-ch="ch-spectrum"><span class="mono">03</span>光谱</a>
+        <a href="#ch-voices" data-ch="ch-voices"><span class="mono">04</span>过来人</a>
+        <a href="#ch-manual" data-ch="ch-manual"><span class="mono">05</span>说明书</a>
+        <a href="#ch-dual" data-ch="ch-dual"><span class="mono">06</span>合盘</a>
+      </nav>
+
+      <div class="report">
+        <!-- 00 · Exposure -->
+        <header class="ch ch-expose" id="ch-expose">
+          <p class="slip mono" id="slip"></p>
+          <div class="expose">
+            <div class="expose-side expose-over">
+              <span class="expose-tag mono">OVEREXPOSED · 过曝</span>
+              <span class="expose-name" id="overName"></span>
+              <span class="expose-en mono" id="overEn"></span>
+              <span class="expose-desc" id="overTitle"></span>
+            </div>
+            <div class="expose-mid" aria-hidden="true">
+              <span class="expose-arrow"></span>
+              <span class="expose-mid-label mono">锁死</span>
+            </div>
+            <div class="expose-side expose-under">
+              <span class="expose-tag mono">UNDEREXPOSED · 欠曝</span>
+              <span class="expose-name" id="underName"></span>
+              <span class="expose-en mono" id="underEn"></span>
+              <span class="expose-desc" id="underTitle"></span>
+            </div>
           </div>
-        </div>
-        <div class="dual-result" id="dualMatchResult" hidden></div>
-      </section>
+          <h1 class="headline" id="headline"></h1>
+          <a class="scroll-cue" href="#ch-why"><span>往下读</span><i aria-hidden="true"></i></a>
+        </header>
+
+        <!-- 01 · Why -->
+        <section class="ch ch-why" id="ch-why" aria-labelledby="whyTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">01</span>
+            <h2 class="ch-title" id="whyTitle">为什么偏偏是它</h2>
+          </div>
+          <div class="why">
+            <figure class="finder" id="finder" data-reveal>
+              <div class="finder-frame">
+                <div class="finder-media" id="finderMedia"></div>
+                <span class="finder-corner tl"></span><span class="finder-corner tr"></span>
+                <span class="finder-corner bl"></span><span class="finder-corner br"></span>
+                <span class="finder-rec mono">● REC</span>
+              </div>
+              <figcaption id="finderCaption"></figcaption>
+            </figure>
+            <div class="why-copy">
+              <p class="mechanism" id="mechanism" data-reveal></p>
+              <dl class="facts" data-reveal>
+                <div><dt>它原本的天赋</dt><dd id="factGift"></dd></div>
+                <div><dt>过载后的样子</dt><dd id="factSymptom"></dd></div>
+                <div><dt>一起推波助澜</dt><dd id="factCo"></dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · Balance + 15 minute action -->
+        <section class="ch ch-balance" id="ch-balance" aria-labelledby="balanceTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">02</span>
+            <h2 class="ch-title" id="balanceTitle">把光挪一点过去</h2>
+          </div>
+          <p class="ch-lede" data-reveal>破局不靠把强项关掉，只要把一部分光让给被锁住的那一项。拖动下面的滑块试试。</p>
+          <div class="balance" id="balance" data-reveal>
+            <div class="balance-pair">
+              <span class="balance-word balance-hot" id="balHot"></span>
+              <span class="balance-word balance-cold" id="balCold"></span>
+            </div>
+            <div class="slider">
+              <input type="range" id="balRange" min="0" max="100" value="0" step="1" aria-label="把光从过载优势移向被锁住的优势" />
+              <div class="slider-track" aria-hidden="true"><i id="balFill"></i></div>
+              <span class="slider-read mono" id="balRead">0%</span>
+            </div>
+            <button type="button" class="link-btn" id="balAuto">直接解锁</button>
+          </div>
+
+          <article class="rx" id="rx" aria-labelledby="rxTitle">
+            <div class="rx-lock" aria-hidden="true">
+              <span class="mono">LOCKED</span>
+              <span>补光到 90% 以上解锁今晚的动作</span>
+            </div>
+            <div class="rx-body">
+              <p class="rx-kicker mono" id="rxTitle">今晚 · 15 分钟 · 反直觉</p>
+              <p class="rx-text" id="rxText"></p>
+              <div class="timer">
+                <button type="button" class="timer-btn" id="timerBtn">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="timer-bg" cx="22" cy="22" r="19" /><circle class="timer-arc" id="timerArc" cx="22" cy="22" r="19" /></svg>
+                  <span class="timer-icon" id="timerIcon">▶</span>
+                </button>
+                <span class="timer-read mono" id="timerRead">15:00</span>
+                <span class="timer-label" id="timerLabel">现在就开始</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 03 · Spectrum -->
+        <section class="ch ch-spectrum" id="ch-spectrum" aria-labelledby="spectrumTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">03</span>
+            <h2 class="ch-title" id="spectrumTitle">你此刻最活跃的五道光</h2>
+          </div>
+          <ol class="spectrum" id="spectrum"></ol>
+          <p class="legend" id="legend" data-reveal></p>
+        </section>
+
+        <!-- 04 · Voices from Zhihu -->
+        <section class="ch ch-voices" id="ch-voices" aria-labelledby="voicesTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">04</span>
+            <h2 class="ch-title" id="voicesTitle">跨过同一道坎的人</h2>
+            <span class="ch-meta mono" id="voicesSource"></span>
+          </div>
+          <p class="ch-lede" data-reveal id="voicesLede">不是 AI 写的鸡汤。这三段来自知乎上真正卡过、也走出来了的人。</p>
+          <div class="voices" id="voices"></div>
+        </section>
+
+        <!-- 05 · Manual -->
+        <section class="ch ch-manual" id="ch-manual" aria-labelledby="manualTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">05</span>
+            <h2 class="ch-title" id="manualTitle">个人使用说明书</h2>
+          </div>
+          <p class="ch-lede" data-reveal>一张能体面发给同事、搭档或家人的卡：我好用在哪里，过热时别怎么对我，怎么帮我重启。</p>
+          <div class="manual-stage" id="manualStage" data-reveal>
+            <article class="manual" id="manual"></article>
+          </div>
+          <div class="manual-actions" data-reveal>
+            <button type="button" class="solid-btn" id="savePng">保存高清 PNG</button>
+            <button type="button" class="ghost-btn" id="copyManual">复制文案</button>
+          </div>
+        </section>
+
+        <!-- 06 · Dual -->
+        <section class="ch ch-dual" id="ch-dual" aria-labelledby="dualTitle">
+          <div class="ch-head" data-reveal>
+            <span class="ch-no mono">06</span>
+            <h2 class="ch-title" id="dualTitle">两束光放在一起</h2>
+          </div>
+          <p class="ch-lede" data-reveal id="dualLede">把链接发给队友、合伙人或伴侣。对方切完自己的那一张，你们会看到谁踩油门、谁握方向盘，以及高压下最容易在哪件事上互掐。</p>
+          <div class="dual-invite" data-reveal>
+            <div class="invite-link">
+              <span class="mono" id="inviteUrl"></span>
+              <button type="button" class="solid-btn" id="copyInvite">复制邀请链接</button>
+            </div>
+            <div class="partners">
+              <span class="partners-label">或者先和示例搭档试一次</span>
+              <div class="partners-row" id="partners"></div>
+            </div>
+          </div>
+          <div class="dual-result" id="dualResult" hidden></div>
+        </section>
+
+        <footer class="report-foot">
+          <button type="button" class="ghost-btn" id="restartBtn">重新对焦一次</button>
+          <p class="compliance" id="compliance"></p>
+        </footer>
+      </div>
+
+      <button type="button" class="match-pill" id="matchPill" hidden></button>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <p class="mono" id="contestBadge"></p>
-    <p id="ipComplianceNote"></p>
-  </footer>
-
-  <!-- Connect footprint dialog -->
-  <dialog class="sheet" id="authDialog" aria-labelledby="authDialogTitle">
-    <div class="sheet-inner">
-      <div class="sheet-head">
-        <h2 class="sheet-title" id="authDialogTitle">连接知乎足迹</h2>
-        <button type="button" class="sheet-close" id="authDialogClose" aria-label="关闭">×</button>
-      </div>
-      <div id="authDialogBody"></div>
-    </div>
+  <dialog class="sheet" id="authSheet" aria-labelledby="authTitle">
+    <form method="dialog" class="sheet-close-form"><button class="sheet-close" aria-label="关闭">×</button></form>
+    <h2 class="sheet-title" id="authTitle">连接知乎足迹</h2>
+    <p class="sheet-lede">授权后，你的收藏夹和关注话题会作为行为线索一起参与诊断。授权令牌只留在服务器，网页里拿不到。</p>
+    <div id="authBody"></div>
   </dialog>
 
-  <!-- Slice scan overlay -->
-  <div class="scan" id="sliceOverlay" aria-hidden="true">
-    <div class="scan-line"></div>
-    <div class="scan-readout">
-      <span class="mono">VIA-24 · SLICING</span>
-      <span>正在切开优势冲突结构</span>
-    </div>
-  </div>
-
+  <div class="flash" id="flash" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/app.js"></script>
+  <script src="/field.js"></script>
+  <script src="/lens.js"></script>
 </body>
 </html>
