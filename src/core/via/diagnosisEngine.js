@@ -131,10 +131,37 @@ function buildDeterministicCopy({ overused, coOverused, suppressed, dilemmaText,
     bestPartnerHint: `最适合搭配高【${suppressed.zhName}】或【${STRENGTH_BY_ID[coOverused.antidoteId]?.zhName || '热情'}】的行动派拍档互补。`,
   };
 
-  // Targeted Zhihu search queries to retrieve authentic human stories
+  // Targeted Zhihu search queries using concrete behavioral overuse symptoms (avoids matching "lack of X")
+  const symptomKeywords = {
+    curiosity: '兴趣太多 三分钟热度 收藏夹吃灰 怎么专注主线',
+    love_of_learning: '总觉得没准备好 一直看教程不敢动手 怎么破局',
+    judgment: '想太多 反复纠结 权衡利弊 停止精神内耗 行动',
+    originality: '总想憋大招 眼高手低 怎么先做出MVP',
+    perspective: '想得太深 眼高手低 精神内耗 怎么落地行动',
+    valor: '冲动硬刚 情绪上头 怎么稳住节奏',
+    perseverance: '沉没成本 死磕到底 怎么学会及时止损',
+    integrity: '冒牌货综合征 配得感 完美人设 内耗',
+    zest: '三分钟热度 精力透支 倦怠期 怎么恢复能量',
+    love: '亲密关系 患得患失 过度依赖 怎么建立边界',
+    kindness: '讨好型人格 不好意思拒绝别人 怎么立边界',
+    social_intelligence: '高敏感 过度揣摩别人 读空气 精神内耗 自救',
+    teamwork: '小组合作 低效拉扯 怎么推进拍板',
+    fairness: '职场不公平 心理不平衡 怎么停止内耗专注自己',
+    leadership: '事必躬亲 不放心别人 控制欲 心累 怎么放权',
+    forgiveness: '对过去耿耿于怀 后悔自责 怎么翻篇向前看',
+    humility: '配得感低 不自信 不敢争取机会 怎么突破',
+    prudence: '前怕狼后怕虎 害怕犯错 不敢开始 怎么行动',
+    self_regulation: '计划表太满 报复性熬夜 拖延自责 怎么破局',
+    appreciation_of_beauty: '完美主义 拖延 初稿羞耻 先完成再完美',
+    gratitude: '不好意思谈回报 人情包袱 怎么大方争取利益',
+    hope: '盲目乐观 低估时间 截止日前突击 怎么改',
+    humor: '用自嘲逃避问题 假装摆烂 怎么认真面对目标',
+    spirituality: '追问意义 虚无感 迷茫期 怎么靠具体小事破局',
+  };
+
   const zhihuSearchQueries = [
-    `${overused.zhName} 内耗 怎么破局 真实经历`,
-    `${coOverused.keywords[0] || coOverused.zhName} 想太多 不敢行动 过来人`,
+    symptomKeywords[overused.id] || `${overused.overuseTitle} 精神内耗 破局 经验`,
+    `${coOverused.keywords[0] || coOverused.zhName} 停止内耗 真实经历`,
   ];
 
   return {

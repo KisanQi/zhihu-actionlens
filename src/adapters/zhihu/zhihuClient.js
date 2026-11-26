@@ -78,7 +78,7 @@ async function searchZhihuPrescriptions(queries = [], stateMood = 'default', cac
     if (body && body.Code === 0 && body.Data && Array.isArray(body.Data.Items) && body.Data.Items.length > 0) {
       const normalized = body.Data.Items
         .map((item) => ({
-          title: stripHtmlTags(item.Title || '知乎高赞经验分享'),
+          title: stripHtmlTags(item.Title || '知乎高赞经验分享').replace(/\s*-\s*知乎$/, ''),
           authorName: item.AuthorName || '知乎答主',
           authorBadge: item.AuthorBadgeText || (Number(item.AuthorityLevel) >= 3 ? '高权威认证答主' : '真实经验分享者'),
           authorityLevel: String(item.AuthorityLevel || '2'),
