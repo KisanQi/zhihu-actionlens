@@ -1,7 +1,7 @@
 {
   "name": "zhihu-via-actionlens",
   "version": "1.0.0",
-  "description": "知势 ActionLens — 基于 VIA 性格优势过载模型与知乎真实经验的内耗切片仪 & 双人合盘说明书",
+  "description": "知势 ActionLens：说一句卡在哪，还你一句看穿的话、三位同类的知乎过来人、今晚 15 分钟的一步",
   "main": "src/server.js",
   "type": "commonjs",
   "engines": {
@@ -10,7 +10,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "smoke": "node scripts/smoke_test.js"
+    "smoke": "node scripts/smoke_test.js",
+    "preflight": "node scripts/preflight_prod.js",
+    "preflight:prod": "node scripts/preflight_prod.js --prod",
+    "eval": "node scripts/eval_sentences.js",
+    "build:presets": "node scripts/build_presets.js"
   },
   "keywords": [
     "zhihu-hackathon-s3",

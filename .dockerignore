@@ -1,0 +1,23 @@
+# 版本控制与系统杂项
+.git
+.DS_Store
+Thumbs.db
+
+# 严禁打入镜像的本地环境变量与密钥文件
+.env
+.env.*
+
+# 依赖与临时目录（本项目零外部 npm 依赖）
+node_modules
+npm-debug.log*
+_tmp
+
+# 运行期状态、离线评测缓存与探测中间产物
+# 注意：随包必需的 crossroads.json / crossroads_exclude.json / preset_cache.json / voices_pool.json 予以保留
+data/runtime_store.json
+data/eval_*.json
+data/probe_outcomes*.json
+
+# 日志与说明文档
+*.log
+README.md

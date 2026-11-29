@@ -1,79 +1,65 @@
 /**
- * Isolated Theme & Mascot Skin Layer
+ * Isolated theme & mascot skin layer
  * ------------------------------------------------------------------------
- * Switch `APP_THEME=commercial` in `.env` after the hackathon to strip 100%
- * of Liu Kanshan IP assets & Zhihu contest branding with zero code changes.
+ * `APP_THEME=commercial` strips every Liu Kanshan asset and all Zhihu contest
+ * branding with no code changes.
  */
 
 const KANSHAN_THEME = {
   id: 'kanshan',
-  appTitle: '知势 · 内耗病灶切片仪',
-  appSubtitle: 'VIA 性格优势过载引擎 × 知乎真实人类破局处方',
+  appTitle: '知势 ActionLens',
+  appSubtitle: '说一句卡在哪，还你一句看穿的话、三位同类的知乎过来人、今晚 15 分钟的一步',
   badgeText: '知乎黑客松 S3 · 湾区共创季参赛原型',
-  ipComplianceNote: '本页刘看山官方形象素材仅限知乎黑客松 S3 赛期演示使用，非商用；底层 VIA（Values in Action）诊断引擎基于 IPIP-VIA 公共领域框架独立构建。',
+  ipComplianceNote: '这是一面镜子，不是心理测量或医疗诊断。走过的人和他们的后来来自知乎开放平台检索到的真实回答，版权归原作者。刘看山形象素材仅限知乎黑客松 S3 赛期演示使用，非商用。',
   enableZhihuOAuth: true,
-  mascotLabel: '看山优势状态镜像',
+  shareCircleUrl: 'https://www.zhihu.com/ring/host/2008914378205545746',
+  mascotLabel: '刘看山',
+  // The accent colour follows what kind of stuck this is.
   moodVisuals: {
-    overthinking: {
-      image: '/assets/kanshan/coding.gif',
-      caption: '看山镜像：大脑 CPU 干烧中（搜集与推演过载）',
-      accent: '#2563eb',
-    },
-    scattered: {
-      image: '/assets/kanshan/wander.gif',
-      caption: '看山镜像：好奇心到处乱晃，主线还在原地等',
-      accent: '#f59e0b',
-    },
-    exhausted: {
-      image: '/assets/kanshan/sleepy.gif',
-      caption: '看山镜像：死磕过度电量见底，急需战略性停机',
-      accent: '#6366f1',
-    },
-    perfectionist: {
-      image: '/assets/kanshan/coding.gif',
-      caption: '看山镜像：像素级打磨上头，掉进完美主义陷阱',
-      accent: '#db2777',
-    },
-    people_pleasing: {
-      image: '/assets/kanshan/wave.gif',
-      caption: '看山镜像：情绪雷达全开照顾全场，唯独忘了自己',
-      accent: '#ec4899',
-    },
-    hesitant: {
-      image: '/assets/kanshan/idle.gif',
-      caption: '看山镜像：站在起跑线反复探头，等阵风推一把',
-      accent: '#0d9488',
-    },
-    rigid: {
-      image: '/assets/kanshan/idle.gif',
-      caption: '看山镜像：规则弦绷得太紧，需要松半格呼吸',
-      accent: '#7c3aed',
-    },
-    action_ready: {
-      image: '/assets/kanshan/dribble.gif',
-      caption: '看山镜像：破局动能已就位，拍球直接上场！',
-      accent: '#16a34a',
-    },
+    overthinking: { accent: '#2563eb' },
+    scattered: { accent: '#f59e0b' },
+    exhausted: { accent: '#6366f1' },
+    perfectionist: { accent: '#db2777' },
+    people_pleasing: { accent: '#ec4899' },
+    hesitant: { accent: '#0d9488' },
+    rigid: { accent: '#7c3aed' },
+    action_ready: { accent: '#16a34a' },
+  },
+  // Kanshan keeps the user company through the 15 minutes.
+  buddy: {
+    searching: { image: '/assets/kanshan/wander.gif', caption: '看山正在知乎翻真实回答，挑和你同类的人…' },
+    idle: { image: '/assets/kanshan/idle.gif', caption: '看山陪你这 15 分钟。你点开始，他就开工。' },
+    working: { image: '/assets/kanshan/coding.gif', caption: '看山也在干活。别看他，看你手上的事。' },
+    paused: { image: '/assets/kanshan/sleepy.gif', caption: '先停一下也行。看山打个盹等你。' },
+    done: { image: '/assets/kanshan/wave.gif', caption: '不管做成什么样，你动了。' },
   },
 };
 
 const COMMERCIAL_THEME = {
   id: 'commercial',
-  appTitle: 'VIA ActionLens · 优势过载切片台',
-  appSubtitle: '基于积极心理学 VIA 24 项性格优势的实时冲突诊断与协作说明书',
-  badgeText: 'VIA Character Strengths · Optimal-Use Engine',
-  ipComplianceNote: '基于 IPIP-VIA 公共领域量表框架与积极心理学优势适度模型（Optimal-Use）构建。',
+  appTitle: 'VIA ActionLens',
+  appSubtitle: '基于 VIA 24 项性格优势的卡点镜头与 15 分钟行动',
+  badgeText: 'VIA Character Strengths · Optimal Use',
+  ipComplianceNote: '这是一面镜子，不是心理测量或医疗诊断。性格优势的说法参考积极心理学 VIA 24 项优势与 Niemiec 的优势适度使用模型。',
   enableZhihuOAuth: false,
-  mascotLabel: '当下优势能量态',
+  shareCircleUrl: '',
+  mascotLabel: '',
   moodVisuals: {
-    overthinking: { image: null, glyph: '◈', caption: '能量态：高频推演过载', accent: '#2563eb' },
-    scattered: { image: null, glyph: '✦', caption: '能量态：多维发散未收敛', accent: '#f59e0b' },
-    exhausted: { image: null, glyph: '☾', caption: '能量态：韧性透支待恢复', accent: '#6366f1' },
-    perfectionist: { image: null, glyph: '❖', caption: '能量态：高标准阻滞产出', accent: '#db2777' },
-    people_pleasing: { image: null, glyph: '♡', caption: '能量态：共情外溢失边界', accent: '#ec4899' },
-    hesitant: { image: null, glyph: '△', caption: '能量态：风险防御锁死行动', accent: '#0d9488' },
-    rigid: { image: null, glyph: '▣', caption: '能量态：秩序紧绷缺弹性', accent: '#7c3aed' },
-    action_ready: { image: null, glyph: '⚡', caption: '能量态：行动势能充沛', accent: '#16a34a' },
+    overthinking: { accent: '#2563eb' },
+    scattered: { accent: '#f59e0b' },
+    exhausted: { accent: '#6366f1' },
+    perfectionist: { accent: '#db2777' },
+    people_pleasing: { accent: '#ec4899' },
+    hesitant: { accent: '#0d9488' },
+    rigid: { accent: '#7c3aed' },
+    action_ready: { accent: '#16a34a' },
+  },
+  buddy: {
+    searching: { image: null, glyph: '✦', caption: '正在检索真实经验…' },
+    idle: { image: null, glyph: '◈', caption: '15 分钟，从点下开始算。' },
+    working: { image: null, glyph: '❖', caption: '进行中。看你手上的事。' },
+    paused: { image: null, glyph: '☾', caption: '已暂停。' },
+    done: { image: null, glyph: '⚡', caption: '不管做成什么样，你动了。' },
   },
 };
 

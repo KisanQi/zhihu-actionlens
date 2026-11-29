@@ -1,10 +1,9 @@
 /**
- * Zero-Dependency Full-Stack HTTP & API Server
+ * Zero-dependency full-stack HTTP & API server
  * --------------------------------------------
- * AI Works & CloudBase Ready:
- *   - No external npm dependencies (0s install, zero native binary build issues)
- *   - Lightweight JSON file persistence (`data/runtime_store.json`) — no external DB needed
- *   - HttpOnly session cookies for OAuth tokens (secrets never touch browser JS)
+ * - No external npm dependencies
+ * - JSON file persistence (`data/runtime_store.json`), no external DB
+ * - HttpOnly session cookies; OAuth tokens and footprint detail never reach browser JS
  */
 
 const http = require('http');
@@ -30,21 +29,25 @@ if (fs.existsSync(ENV_PATH)) {
   }
 }
 
-const { diagnoseViaSlice, matchDualViaProfiles, QUICK_MICRO_QUESTIONS } = require('./core/via/diagnosisEngine');
+const { matchDualViaProfiles } = require('./core/via/diagnosisEngine');
 const { getActiveTheme } = require('./themes/skinConfig');
-const { PRESET_SHOWCASES, MOCK_ZHIHU_PERSONAS } = require('./adapters/zhihu/curatedPrescriptions');
+const { loadCrossroads, matchCrossroad, librarySlice } = require('./crossroads');
+const { PRESET_SHOWCASES, MOCK_ZHIHU_PERSONAS, findPreset } = require('./adapters/zhihu/presets');
+const { createLLM, isLLMConfigured } = require('./adapters/llm/llmClient');
+const { queriesFromWords } = require('./core/via/insightEngine');
+const { runReading, runVoices, finishVoices, isCrisis, getPresetSlice, SAFETY_BLOCK } = require('./pipeline');
 const {
-  searchZhihuPrescriptions,
+  searchZhihuCandidates,
   isRealOAuthConfigured,
   buildAuthorizeUrl,
   exchangeCodeForToken,
   fetchOAuthUserProfile,
   fetchAuthorizedBehaviorFootprint,
-  createProtectedLLMCaller,
 } = require('./adapters/zhihu/zhihuClient');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const DATA_DIR = path.join(__dirname, '..', 'data');
+const crossroads = loadCrossroads(process.env.CROSSROADS_FILE || path.join(DATA_DIR, 'crossroads.json'));
 const STORE_PATH = path.join(DATA_DIR, 'runtime_store.json');
 
 if (!fs.existsSync(DATA_DIR)) {
@@ -67,10 +70,18 @@ function scheduleSaveStore() {
   saveTimer = setTimeout(() => {
     saveTimer = null;
     try {
-      // Prune slices older than 14 days to keep JSON tiny
+      // Keep the JSON small: old slices, yesterday's counters and stale cache go
       const cutoff = Date.now() - 14 * 24 * 3600 * 1000;
       for (const [k, v] of Object.entries(runtimeStore.slices)) {
         if (v.createdAt < cutoff) delete runtimeStore.slices[k];
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      for (const k of Object.keys(runtimeStore.rateLimits)) {
+        if (!k.startsWith(today)) delete runtimeStore.rateLimits[k];
+      }
+      const cacheCutoff = Date.now() - 7 * 24 * 3600 * 1000;
+      for (const [k, v] of Object.entries(runtimeStore.cache)) {
+        if (!v || v.ts < cacheCutoff) delete runtimeStore.cache[k];
       }
       fs.writeFileSync(STORE_PATH, JSON.stringify(runtimeStore, null, 2), 'utf8');
     } catch (_err) {
@@ -79,8 +90,37 @@ function scheduleSaveStore() {
   }, 800);
 }
 
-// Server-side session map (OAuth tokens stay strictly on server!)
+// Server-side session map (OAuth tokens and footprint detail stay on the server)
 const sessions = new Map();
+// Stage-2 work in flight, keyed by sliceId
+const pendingVoices = new Map();
+
+const DEV_SELF_FOOTPRINT = process.env.ZHIHU_DEV_SELF_FOOTPRINT === '1';
+
+function isLoopbackRequest(req) {
+  const addr = String((req.socket && req.socket.remoteAddress) || '');
+  if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(addr)) return false;
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      const host = new URL(origin).hostname;
+      if (host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]') return false;
+    } catch (_e) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function hasFootprintData(fp) {
+  if (!fp || typeof fp !== 'object') return false;
+  return Boolean(
+    (fp.collections && fp.collections.length) ||
+    (fp.favlists && fp.favlists.length) ||
+    (fp.followees && fp.followees.length) ||
+    (fp.recentTopics && fp.recentTopics.length)
+  );
+}
 
 function parseCookies(req) {
   const out = {};
@@ -118,6 +158,20 @@ function clearSessionCookie(req, res) {
   const sid = parseCookies(req).via_sid;
   if (sid) sessions.delete(sid);
   res.setHeader('Set-Cookie', 'via_sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+}
+
+function toPublicUser(profile, footprint, authMode) {
+  return {
+    uid: profile.uid,
+    fullname: profile.fullname,
+    headline: profile.headline,
+    avatar_path: profile.avatar_path,
+    favlists: footprint.favlists || [],
+    followees: footprint.followees || [],
+    collectionCount: (footprint.collections || []).length,
+    defaultDilemma: profile.defaultDilemma || '',
+    authMode,
+  };
 }
 
 function sendJson(res, status, payload) {
@@ -175,6 +229,17 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
+// Join the voices branch into a slice (with rules fallbacks for any gap).
+function applyVoices(slice, voices) {
+  const done = finishVoices(voices, slice.diagnosis);
+  slice.prescriptions = done.prescriptions;
+  slice.step = done.step;
+  slice.prescriptionSource = done.prescriptionSource;
+  slice.diagnosis.sameKind = done.sameKind || '';
+  slice.voicesStatus = 'ready';
+  scheduleSaveStore();
+}
+
 async function handleRequest(req, res) {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
@@ -186,32 +251,29 @@ async function handleRequest(req, res) {
       theme: getActiveTheme().id,
       zhihuApiConfigured: Boolean((process.env.ZHIHU_ACCESS_SECRET || '').trim()),
       zhihuOAuthConfigured: isRealOAuthConfigured(),
-      llmConfigured: Boolean((process.env.LLM_API_KEY || '').trim()),
+      llmConfigured: isLLMConfigured(),
     });
   }
 
-  // 2. Public App Config & Presets
+  // 2. Public app config
   if (req.method === 'GET' && pathname === '/api/config') {
     const sess = getSession(req);
     return sendJson(res, 200, {
       theme: getActiveTheme(),
-      microQuestions: QUICK_MICRO_QUESTIONS,
-      presets: PRESET_SHOWCASES,
+      crossroads: crossroads.catalog,
+      presets: PRESET_SHOWCASES.map(({ id, badge, title, dilemmaText }) => ({ id, badge, title, dilemmaText })),
       mockPersonas: MOCK_ZHIHU_PERSONAS.map(({ id, fullname, headline, avatar_path, favlists, followees, defaultDilemma }) => ({
-        id,
-        fullname,
-        headline,
-        avatar_path,
-        favlists,
-        followees,
-        defaultDilemma,
+        id, fullname, headline, avatar_path, favlists, followees, defaultDilemma,
       })),
       oauthRealReady: isRealOAuthConfigured(),
+      devSelfReady: DEV_SELF_FOOTPRINT && isLoopbackRequest(req),
+      llmReady: isLLMConfigured(),
+      maxInputChars: Number(process.env.MAX_INPUT_CHARS || 180),
       currentUser: sess ? sess.publicUser : null,
     });
   }
 
-  // 3. Zhihu OAuth Login & Callback (Quirk-proof!)
+  // 3. Zhihu OAuth login & callback
   if (req.method === 'GET' && pathname === '/api/auth/zhihu/login') {
     if (!isRealOAuthConfigured()) {
       res.writeHead(302, { Location: '/?oauth_notice=mock_available' });
@@ -222,7 +284,7 @@ async function handleRequest(req, res) {
   }
 
   if (req.method === 'GET' && pathname === '/api/auth/zhihu/callback') {
-    // Quirk #1: Support both `authorization_code` (verified Zhihu live behavior) and `code`
+    // Live quirk: Zhihu sends `authorization_code`; accept `code` as well
     const authCode = parsedUrl.searchParams.get('authorization_code') || parsedUrl.searchParams.get('code');
     if (!authCode || !isRealOAuthConfigured()) {
       res.writeHead(302, { Location: '/?oauth_error=missing_code' });
@@ -232,17 +294,11 @@ async function handleRequest(req, res) {
       const { accessToken } = await exchangeCodeForToken(authCode);
       const profile = await fetchOAuthUserProfile(accessToken);
       const footprint = await fetchAuthorizedBehaviorFootprint(accessToken);
-      const publicUser = {
-        uid: profile.uid,
-        fullname: profile.fullname,
-        headline: profile.headline,
-        avatar_path: profile.avatar_path,
-        favlists: footprint.favlists,
-        followees: footprint.followees,
-        recentTopics: footprint.recentTopics,
-        authMode: 'zhihu_oauth',
-      };
-      setSessionCookie(res, { oauthAccessToken: accessToken, publicUser });
+      setSessionCookie(res, {
+        oauthAccessToken: accessToken,
+        footprint,
+        publicUser: toPublicUser(profile, footprint, 'zhihu_oauth'),
+      });
       res.writeHead(302, { Location: '/?oauth_success=1' });
       return res.end();
     } catch (_err) {
@@ -251,22 +307,33 @@ async function handleRequest(req, res) {
     }
   }
 
-  // 4. Mock Zhihu Persona Login (1-click OAuth Footprint Demo for judges & pre-Dec-5 testing)
+  // 4. Sample footprint (labelled as a sample in the UI)
   if (req.method === 'POST' && pathname === '/api/auth/mock') {
     const body = await readJsonBody(req);
     const persona = MOCK_ZHIHU_PERSONAS.find((p) => p.id === body.personaId) || MOCK_ZHIHU_PERSONAS[0];
-    const publicUser = {
-      uid: persona.uid,
-      fullname: persona.fullname,
-      headline: persona.headline,
-      avatar_path: persona.avatar_path,
+    const footprint = {
       favlists: persona.favlists,
       followees: persona.followees,
       recentTopics: persona.recentTopics,
-      defaultDilemma: persona.defaultDilemma,
-      authMode: 'mock_persona',
+      collections: [],
     };
-    setSessionCookie(res, { oauthAccessToken: null, publicUser });
+    const publicUser = toPublicUser(persona, footprint, 'mock_persona');
+    setSessionCookie(res, { oauthAccessToken: null, footprint, publicUser });
+    return sendJson(res, 200, { ok: true, currentUser: publicUser });
+  }
+
+  // 4b. Local development only: the developer's own footprint via the Access Secret
+  if (req.method === 'POST' && pathname === '/api/auth/dev-self') {
+    if (!DEV_SELF_FOOTPRINT || !isLoopbackRequest(req)) return sendJson(res, 404, { ok: false, error: 'Not Found' });
+    const footprint = await fetchAuthorizedBehaviorFootprint(null, { allowSelf: true });
+    const profile = {
+      uid: 'dev_self',
+      fullname: '我的知乎足迹',
+      headline: '本机开发模式 · 读取开发者本人账号',
+      avatar_path: '/assets/kanshan/idle.gif',
+    };
+    const publicUser = toPublicUser(profile, footprint, 'dev_self');
+    setSessionCookie(res, { oauthAccessToken: null, footprint, publicUser });
     return sendJson(res, 200, { ok: true, currentUser: publicUser });
   }
 
@@ -275,91 +342,174 @@ async function handleRequest(req, res) {
     return sendJson(res, 200, { ok: true });
   }
 
-  // 5. Core P0 Endpoint: VIA Overuse × Conflict Slice + Zhihu Human Prescriptions
+  // 4c. While the model reads, show that real Zhihu answers are already being found.
+  // Same queries as stage 2, so this costs no extra search requests.
+  if (req.method === 'POST' && pathname === '/api/peek') {
+    const body = await readJsonBody(req);
+    const text = String(body.dilemmaText || '').trim().slice(0, Number(process.env.MAX_INPUT_CHARS || 180));
+    if (text.length < 4 || isCrisis(text)) return sendJson(res, 200, { ok: true, count: 0, titles: [] });
+    const found = await searchZhihuCandidates(queriesFromWords(text), runtimeStore.cache, 20);
+    return sendJson(res, 200, {
+      ok: true,
+      count: found.items.length,
+      titles: found.items.slice(0, 4).map((it) => it.title),
+    });
+  }
+
+  // 5. Stage 1: read the user's own words (fast). Stage 2 starts in the background.
   if (req.method === 'POST' && pathname === '/api/diagnose') {
     const body = await readJsonBody(req);
     const maxChars = Number(process.env.MAX_INPUT_CHARS || 180);
     const sess = getSession(req);
-
-    // Check if user clicked one of the 3 zero-token instant presets or demo partner
-    const preset = body.presetId ? PRESET_SHOWCASES.find((p) => p.id === body.presetId) : null;
-    const isDemoPartner = Boolean(body.ignoreSession || (body.nickname && ['行动派猛人', '高共情搭子', '同款审慎派'].includes(body.nickname)));
-    const dilemmaText = String(preset ? preset.dilemmaText : (body.dilemmaText || '')).slice(0, maxChars);
-    const quickChoices = preset ? preset.quickChoices : (body.quickChoices || {});
-    const userFootprintTopics = (!isDemoPartner && sess?.publicUser?.recentTopics) ? sess.publicUser.recentTopics : [];
-    const behaviorTopics = preset
-      ? preset.behaviorTopics
-      : [...userFootprintTopics, ...(Array.isArray(body.behaviorTopics) ? body.behaviorTopics : [])];
-
-    // Presets & demo partners NEVER burn paid LLM tokens
-    const llmCall = (preset || isDemoPartner)
-      ? null
-      : createProtectedLLMCaller(getClientIp(req), runtimeStore.rateLimits, runtimeStore.cache);
-
-    const diagnosis = await diagnoseViaSlice(
-      {
-        dilemmaText,
-        quickChoices,
-        behaviorTopics,
-        rawScaleScores: body.rawScaleScores || null,
-      },
-      { llmCall }
-    );
-
-    const { items: prescriptions, sourceMode } = await searchZhihuPrescriptions(
-      diagnosis.zhihuSearchQueries,
-      diagnosis.overused.stateMood,
-      runtimeStore.cache
-    );
-
+    const preset = body.presetId ? findPreset(body.presetId) : null;
     const sliceId = crypto.randomBytes(5).toString('hex');
     const explicitNick = String(body.nickname || '').trim().slice(0, 18);
-    const ownerName = explicitNick || sess?.publicUser?.fullname?.replace(/（模拟知乎足迹）$/, '') || '匿名探索者';
+    const useSession = !body.ignoreSession && !preset;
+    const allowSessionName = useSession && sess && (sess.publicUser.authMode === 'zhihu_oauth' || (!body.crossroadId && sess.publicUser.authMode === 'mock_persona'));
+    const sessionName = allowSessionName
+      ? String(sess.publicUser.fullname || '').replace(/（模拟知乎足迹）$/, '')
+      : '';
+    const ownerName = explicitNick || sessionName || '匿名探索者';
 
-    const savedSlice = {
+    // Presets ship pre-computed from the real pipeline: instant and free.
+    const shipped = preset ? getPresetSlice(preset.id) : null;
+    if (shipped) {
+      const slice = { ...shipped, sliceId, ownerName, createdAt: Date.now(), voicesStatus: 'ready', footprintUsed: false, receipt: null };
+      runtimeStore.slices[sliceId] = slice;
+      scheduleSaveStore();
+      return sendJson(res, 200, { ok: true, slice });
+    }
+
+    const picked = !preset && body.crossroadId ? crossroads.byId.get(body.crossroadId) : null;
+    if (!preset && body.crossroadId && !picked) return sendJson(res, 404, {ok:false,error:'这个路口暂未入库'});
+    const dilemmaText = String(preset ? preset.dilemmaText : (body.dilemmaText || picked?.sentence || '')).trim().slice(0, maxChars);
+    const rawScaleScores = body.rawScaleScores && typeof body.rawScaleScores === 'object' ? body.rawScaleScores : null;
+    if (dilemmaText.length < 4 && !rawScaleScores) {
+      return sendJson(res, 400, { ok: false, error: '先写一句眼下卡住你的事' });
+    }
+    const rawFp = useSession && sess && sess.footprint ? sess.footprint : null;
+    const footprint = hasFootprintData(rawFp) ? rawFp : null;
+    const behaviorTopics = preset ? preset.behaviorTopics : (footprint ? footprint.recentTopics : []);
+    const safetySlice = { sliceId, ownerName, createdAt: Date.now(), dilemmaText, safety: SAFETY_BLOCK };
+    if (isCrisis(dilemmaText)) {
+      return sendJson(res, 200, { ok: true, slice: safetySlice });
+    }
+    const llm = picked ? null : createLLM({ clientIp: getClientIp(req), rateLimits: runtimeStore.rateLimits, cache: runtimeStore.cache });
+    const reading = !picked && !preset && !rawScaleScores && dilemmaText ? await matchCrossroad(dilemmaText, crossroads.catalog, llm) : null;
+    if (picked || reading) {
+      const row = picked || crossroads.byId.get(reading.id);
+      const slice = await librarySlice(row, {sliceId, ownerName, createdAt:Date.now(), dilemmaText:picked ? row.sentence : dilemmaText}, reading);
+      runtimeStore.slices[sliceId] = slice;
+      scheduleSaveStore();
+      return sendJson(res, 200, {ok:true,slice});
+    }
+
+    // Both branches start now. The reading answers this request; the voices
+    // keep running and are collected by /api/voices.
+    const voicesJob = dilemmaText
+      ? runVoices(
+        { dilemmaText, footprint, queries: preset ? preset.voiceQueries : null, minVotes: preset ? 50 : 0 },
+        llm,
+        runtimeStore.cache
+      ).catch(() => null)
+      : Promise.resolve(null);
+    const read = await runReading(
+      {
+        dilemmaText,
+        quickChoices: preset ? preset.quickChoices : (body.quickChoices || {}),
+        behaviorTopics,
+        rawScaleScores,
+        footprint,
+      },
+      llm
+    );
+    if (read.safety) {
+      return sendJson(res, 200, { ok: true, slice: safetySlice });
+    }
+
+    const slice = {
       sliceId,
       ownerName,
       createdAt: Date.now(),
       dilemmaText,
-      diagnosis,
-      prescriptions,
-      prescriptionSource: sourceMode,
-      footprintUsed: Boolean(sess?.publicUser),
+      diagnosis: read.diagnosis,
+      prescriptions: [],
+      step: null,
+      prescriptionSource: '',
+      voicesStatus: 'pending',
+      footprintUsed: Boolean(footprint),
+      receipt: null,
     };
-
-    runtimeStore.slices[sliceId] = savedSlice;
+    runtimeStore.slices[sliceId] = slice;
     scheduleSaveStore();
 
-    return sendJson(res, 200, { ok: true, slice: savedSlice });
+    pendingVoices.set(sliceId, voicesJob.then((voices) => {
+      applyVoices(slice, voices);
+      pendingVoices.delete(sliceId);
+      return slice;
+    }));
+
+    return sendJson(res, 200, { ok: true, slice });
   }
 
-  // 6. Retrieve Shared Slice for Dual-Match Invite (`?invite=<sliceId>`)
+  // 5b. Stage 2: wait for the real Zhihu voices and the 15-minute step
+  if (req.method === 'POST' && pathname === '/api/voices') {
+    const body = await readJsonBody(req);
+    const slice = runtimeStore.slices[body.sliceId];
+    if (!slice || !slice.diagnosis) return sendJson(res, 404, { ok: false, error: '这张底片不存在或已过期' });
+    if (pendingVoices.has(slice.sliceId)) await pendingVoices.get(slice.sliceId);
+    if (slice.voicesStatus !== 'ready') {
+      // Server restarted mid-flight: finish with the rules fallback rather than hang.
+      const voices = await runVoices({ dilemmaText: slice.dilemmaText }, null, runtimeStore.cache).catch(() => null);
+      applyVoices(slice, voices);
+    }
+    return sendJson(res, 200, { ok: true, slice });
+  }
+
+  // 5c. Receipt: the user says they did the step
+  if (req.method === 'POST' && pathname === '/api/receipt') {
+    const body = await readJsonBody(req);
+    const slice = runtimeStore.slices[body.sliceId];
+    if (!slice || !slice.diagnosis) return sendJson(res, 404, { ok: false, error: '这张底片不存在或已过期' });
+    const nick = String(body.nickname || '').trim().slice(0, 18);
+    if (nick) slice.ownerName = nick;
+    slice.receipt = { doneAt: Date.now(), note: String(body.note || '').trim().slice(0, 60) };
+    scheduleSaveStore();
+    return sendJson(res, 200, { ok: true, slice });
+  }
+
+  // 6. Shared slice summary for a two-person invite (`?invite=<sliceId>`)
   if (req.method === 'GET' && pathname.startsWith('/api/slice/')) {
     const sliceId = pathname.split('/').pop();
     const found = runtimeStore.slices[sliceId];
-    if (!found) {
-      return sendJson(res, 404, { ok: false, error: '该分享切片不存在或已过期' });
+    if (!found || !found.diagnosis) {
+      return sendJson(res, 404, { ok: false, error: '这张底片不存在或已过期' });
     }
+    const roadTitle = Array.isArray(found.roads) && found.roads.length
+      ? found.roads.map((r) => r && r.label).filter(Boolean).join(' / ')
+      : ((found.diagnosis.crossroad && Array.isArray(found.diagnosis.crossroad.roads))
+        ? found.diagnosis.crossroad.roads.filter(Boolean).join(' / ')
+        : '');
     return sendJson(res, 200, {
       ok: true,
       inviter: {
         sliceId: found.sliceId,
         ownerName: found.ownerName,
-        archetypeTitle: found.diagnosis.manualCard.archetypeTitle,
+        archetypeTitle: roadTitle || found.diagnosis.manualCard.archetypeTitle,
         overused: found.diagnosis.overused,
         suppressed: found.diagnosis.suppressed,
       },
     });
   }
 
-  // 7. Lightweight B Endpoint: Dual-Profile Chemistry & Friction Match
+  // 7. Two-person reading
   if (req.method === 'POST' && pathname === '/api/dual-match') {
     const body = await readJsonBody(req);
     const inviterSlice = runtimeStore.slices[body.inviterSliceId];
     const partnerSlice = runtimeStore.slices[body.partnerSliceId];
 
-    if (!inviterSlice || !partnerSlice) {
-      return sendJson(res, 404, { ok: false, error: '合盘所需切片数据不完整，请重新生成' });
+    if (!inviterSlice || !partnerSlice || !inviterSlice.diagnosis || !partnerSlice.diagnosis) {
+      return sendJson(res, 404, { ok: false, error: '合盘需要的两张底片不完整，请重新生成' });
     }
 
     const matchResult = matchDualViaProfiles(
@@ -368,23 +518,17 @@ async function handleRequest(req, res) {
       inviterSlice.ownerName,
       partnerSlice.ownerName
     );
-
-    const { items: sharedTopics, sourceMode } = await searchZhihuPrescriptions(
-      [matchResult.sharedTopicQuery],
-      'default',
-      runtimeStore.cache
-    );
+    const shared = await searchZhihuCandidates([matchResult.sharedTopicQuery], runtimeStore.cache, 2);
 
     return sendJson(res, 200, {
       ok: true,
       match: matchResult,
-      sharedTopics: sharedTopics.slice(0, 2),
-      topicSource: sourceMode,
+      sharedTopics: shared.items.map(({ title, url }) => ({ title, url })),
     });
   }
 
-  // 8. Serve Static Frontend Assets (`public/`)
-  let relPath = pathname === '/' ? '/index.html' : pathname;
+  // 8. Static frontend assets (`public/`)
+  const relPath = pathname === '/' ? '/index.html' : pathname;
   // Prevent directory traversal
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(PUBLIC_DIR, safePath);

@@ -1,0 +1,632 @@
+{
+  "builtAt": "2026-11-28T00:57:29.087Z",
+  "byStrength": {
+    "curiosity": [
+      {
+        "title": "心视角(二):为什么我的收藏夹永远在吃灰!",
+        "authorName": "有心学姐",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 46,
+        "excerpt": "在过去，我们会将知识通过加工和编码纳入长时记忆，但这种深度加工需要较多精力，无法应对信息过载的当下。这时，收藏夹和云空间“扩大”了人们的长时记忆的空间，简化了记忆编码的过程，我们只需要将这些本来应该纳入长时记忆的的信息分门别类的安放到这些储存空间中，不再需要进行深度的信息加工。 这虽然简化了信息加工…",
+        "commentHighlight": "想问个问题，就是自欺欺人背后的原因，主要是因为人的心理喜欢在舒适区，有时候现实让人的心理难受，所以大脑保护机制的产物就是“自欺欺人”吗？",
+        "url": "https://zhuanlan.zhihu.com/p/361933129?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "love_of_learning": [
+      {
+        "title": "执行力——最难在于不敢开始",
+        "authorName": "当时明月在",
+        "authorBadge": "新知答主",
+        "authorityLevel": "4",
+        "voteUpCount": 128,
+        "excerpt": "前几天我写了这篇文章后，有小伙伴来找我询问更具体的一些细节。 针对这些问题，我在补充一篇文章。 我把问题归纳成4个部分。 根据我的长期观察，大多数事情，做第一步的时候其实都不难。 比如说学英语，只需要买本书照着看。 比如说写小说，只需要你现在马上开始写。 比如说学编程，找个视频，照着搭环境，写你的第…",
+        "commentHighlight": "",
+        "url": "https://zhuanlan.zhihu.com/p/1936196828472254491?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "一件事计划了很久,临近开始做的时候内心总有点害怕,觉得没有准备好,有什么方法可以突破吗?",
+        "authorName": "月半同学",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 60,
+        "excerpt": "很多人都会在计划快开始的时候突然觉得有点不安，觉得自己好像什么都没准备好，或者担心结果不如预期，就越来越犹豫，越来越难以开始行动 这种情绪其实是非常常见的，尤其是在面对未知和挑战的时候， 居安思危是一个好的思维方式，但是如果对未来的担忧超越了应该的限度，那就成了负担， 让我们难以开始行动的负担 【一…",
+        "commentHighlight": "确实需要警惕完美主义陷阱。",
+        "url": "https://www.zhihu.com/question/1957723241608122669/answer/1959255137177538617?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "如何提高个人行动力?",
+        "authorName": "转角天涯过客",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 44,
+        "excerpt": "蜕变！ 以蜕变之名，打破拖延困局，重启你的人生。 这既是刻在骨子里的生存本能，更是一场破釜沉舟的自我救赎。 谁的人生都有陷入停滞的时刻：想法漫天飞，脚步却从未动，在拖延与内耗里反复拉扯，眼睁睁看着自己被焦虑吞噬，被同龄人甩开，最后活成自己最讨厌的样子。 但你有没有清醒觉知：真正困住你的，从来不是事情…",
+        "commentHighlight": "不错啊，老纳又得到智慧豆了",
+        "url": "https://www.zhihu.com/question/2023709065998606868/answer/2032544079721014991?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "judgment": [
+      {
+        "title": "总是过度思考、精神内耗严重,该如何停止这种「自我攻击」?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 635,
+        "excerpt": "2，打破重复的生活。 1）要求自己每周有一件小的，以前没怎么做过的事情，比如自己去看场电影，比如去吃个gelato，比如去某个公共大图书馆找本书看几小时，比如去公园喂鸽子，比如去自己周围自己从未走过的路线或者小区转一圈。 2）要求自己每个月有一件略微需要开销的，没怎么做过的事情，比如去看个音乐剧、交…",
+        "commentHighlight": "很认可作者的回答，我们与其不断精神内耗，不如去做一些改变，让自己忙碌起来，这样也许会有不一样的后果，加油，共勉",
+        "url": "https://www.zhihu.com/question/1981681258137411734/answer/1982842511174157800?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "该怎样摆脱整日胡思乱想带来的精神内耗?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 79,
+        "excerpt": "大脑停不下来，反复的回想过去、担忧还没发生的未来，越想越疲惫，什么实事都做不进去，这就是典型的精神内耗。 古人讲“思虑损神”。 想法太多不受控地蔓延，本质不是你想得多，而是你把太多精力消耗在了无法掌控的事情上。 这里给大家分享5个可以立刻就能上手的方法： ⭐️第一，区分能改变的事和无法掌控的事。 当…",
+        "commentHighlight": "其实大部分内耗的是那些无法掌控的事，如果可以掌控，也就不会内耗了",
+        "url": "https://www.zhihu.com/question/2062449104790216968/answer/2104656647301903094?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "如何彻底停止精神内耗?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 75,
+        "excerpt": "后来我读到一种方法，叫“控制二分法”。它来自斯多葛哲学，但用起来非常简单——世界上的事只分两种： ・你能控制的（你的想法、行动、态度） ・你不能控制的（别人的看法、过去的事、客观环境） 烦恼的根源就是把精力花在第二类事上，却忽略了第一类的主动权。 具体怎么用？ 下次感到烦躁时，拿出纸笔或手机备忘录，…",
+        "commentHighlight": "不内耗的时候，自然认为内耗是件很傻很蠢的事",
+        "url": "https://zhuanlan.zhihu.com/p/2010963069849863906?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "originality": [],
+    "perspective": [
+      {
+        "title": "如何从一个空有上进心的人,变成行动上的巨人?",
+        "authorName": "王付有字予丰",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 67,
+        "excerpt": "行动，只有行动，才能决定价值。——约翰·菲希特 肯尼迪说过，最大的危险是无所行动。 昨天，一位职业咨询者向老王咨询，“王老师，我是一位很有上进心的人。每次接到任务时，总想把任务做好，让同事对我刮目相看，但任务一开始，我就开始拖延、不能专注于事情本身。等到项目规定时间快到了，我异常焦虑，担心被老板辞退…",
+        "commentHighlight": "开始永远没错，找对方法同样也很重要，埋头拉车累死牛啊",
+        "url": "https://www.zhihu.com/question/33453309/answer/766666594?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "总是想得多,做得少,该如何提升自己的行动力?",
+        "authorName": "认知解剖师",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 53,
+        "excerpt": "凡事做到不犹豫，不纠结，不拖延，先做起来，摸着石头过河，行动力绝对能够提升！ 困住你的从不是能力，是没迈出的那一步。 上周和一位创业十年的创业女神聊天，她的话让我辗转难眠： 现在的年轻人总说‘等准备好’，可人生哪有完全就绪的时刻？ 太多人在‘想’的阶段犹豫不决，畏葸不前，最终耗尽热情，真要动手时早没…",
+        "commentHighlight": "有想法就有行动，我又想买刮刮乐了，怎么办",
+        "url": "https://www.zhihu.com/question/1924528436610831118/answer/1951922039939134352?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "valor": [
+      {
+        "title": "情绪管理能力差,工作中常冲动行事,如何有效提升 EI?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 61,
+        "excerpt": "能控制情绪的，那都不是一般人。 至于冲动行事嘛，这谁都有吧。 能控制自己不冲动的，要么确实厉害，要么就是这事还没触及自己的“逆鳞”。 所以，题主不必过于焦虑与后悔。 要说，控制情绪的话，有点难，但稍微拉高一点那个“情绪引爆阈值”，让自己的理智再多扛一会儿，还是可以有的。 比如以下几点，可以一试。 1…",
+        "commentHighlight": "已经开始稳了，可能是因为不再年轻了",
+        "url": "https://www.zhihu.com/question/1980233004984078716/answer/1982730467485701885?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "怎样成为一个沉稳的人?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 47,
+        "excerpt": "⭐️1.慢：放缓言行节奏，戒掉冲动的本能 很多人的慌乱、还有失态，都源于做事太急躁。 不管说什么话脱口而出，做事仓促决策，情绪上头时就立刻表态，事后往往追悔莫及。 沉稳的人，先学会“慢半拍”。 说话慢一点，冲动争吵来临前，刻意停顿三秒再开口，避免被怒火裹挟说出伤人的气话来。 行动慢一点，遇到突发状况…",
+        "commentHighlight": "每遇大事有静气，是之谓沉稳。沉稳的人担当有为，仿佛没有大事难事，可谓急事当头能稳住，难事来临有办法，笑谈之间百事轻松破解。",
+        "url": "https://www.zhihu.com/question/21821931/answer/2067902386643920289?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "当情绪剧烈波动,如何让自己迅速平稳下来?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 38,
+        "excerpt": "懂题主，情绪一上头，有时候根本控制不住自己。不过别着急！要想情绪稳定也是有招的。 根据不同的场景，在这里推荐几种简单实用的专业技巧。 当突然感觉焦虑、怒火上涌的时候，我们可以试试“情绪暂停法”。 步骤非常好记：一停，二吸，三观察，四继续。具体就是，一停：先立刻停下手里的事情；二吸：做一次缓慢深长的呼…",
+        "commentHighlight": "真的有很多不能沟通的人，压不住火气呀",
+        "url": "https://www.zhihu.com/question/1959623085889134809/answer/1962191673867113267?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "perseverance": [
+      {
+        "title": "为什么有些人明知道对方不爱自己,却还要执着?",
+        "authorName": "奋跃而上",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 134,
+        "excerpt": "“沉没成本”效应 在心理学上，沉没成本是指已经发生的、不可回收的支出，例如时间、金钱、精力等。沉没成本效应，可以解释为“为何我们投入越多，我们就越不能舍弃放弃？”很多人一直在追求遥远的目标，但是一直无法追到，可是他们一直没有放弃，就是源于内心觉得自己投入的时间成本，让他们不舍得放弃。 无论如何，花出…",
+        "commentHighlight": "",
+        "url": "https://www.zhihu.com/question/653633538/answer/3473757378?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么人总是念念不忘沉没成本(sunk cost)?",
+        "authorName": "Zpuzzle",
+        "authorBadge": "大学等 4 个话题下的优秀答主",
+        "authorityLevel": "4",
+        "voteUpCount": 85,
+        "excerpt": "沉没成本的概念看起来很简单：它是指由于过去的决策已经发生了的，而不能由现在或将来的任何决策改变的成本。在经济学中，这是一个中性概念，代指已经付出且不可收回的支出，包括时间、金钱、精力等。理性的决策者应当忽略沉没成本，只关注未来的收益与代价。 沉没成本作为一个概念本身的确指出了一些问题，但是放到不同的…",
+        "commentHighlight": "很棒，说沉没成本最浅显清楚的一次。",
+        "url": "https://www.zhihu.com/question/36257657/answer/2029214898224120220?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "大家都说“沉没成本不参与重大决策”,能不能举一些工作或者生活中的例子,说明一下哪些算“沉没成本”?",
+        "authorName": "喧嚣的暖风",
+        "authorBadge": "房屋建筑行业 从业人员",
+        "authorityLevel": "4",
+        "voteUpCount": 80,
+        "excerpt": "女生要决定跟谁过，真正该算的是往后谁给我的生活增量更大。 可鸟哥这边有接送、有深夜聊天、有车队里刷足的存在感——全是新的增量。 旧的存量再大，也架不住新体验的边际效用更高。 所以这段感情崩了，不是偶然，是沉没成本这条铁律在作祟。 听懂这个逻辑，你会发现生活里全是它的影子。 我举几个最典型的。 例子一…",
+        "commentHighlight": "要是老挝等泰国、越南把铁路的“沉没成本坑填完，再找他们修铁路，估计全国 还应该放烟火3天先庆祝，再修铁路，然后得意。这个判断是根据你的理论得出的，对不",
+        "url": "https://www.zhihu.com/question/1994080375434138205/answer/2085059961692934614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "integrity": [
+      {
+        "title": "“冒名顶替综合症”:总是自我怀疑,摇摆不定,是你吗?",
+        "authorName": "英国报姐",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 177,
+        "excerpt": "上一秒可能你还自我感觉很好，下一秒就会开始怀疑自己、自卑，觉得自己不好，然后开始焦虑和担心有一天被人们发现自己名不副实 于是有这样心态的人，会出现一些独特的行为模式 比如会强迫自己更努力工作，花更多时间准备，过度、过量的工作...因为内心没有安全感，不想自己被发现是个名不副实的骗子，希望用“加班加点…",
+        "commentHighlight": "总觉得自己很无知，但碰到真正无知的人又想：丫哪儿来的自信竟然敢于这样嚣张？！(｡ŏ_ŏ)",
+        "url": "https://zhuanlan.zhihu.com/p/30090463?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "zest": [
+      {
+        "title": "处于职业倦怠期的上班族,该如何保持工作活力?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 548,
+        "excerpt": "最近网上确实挺多“职业倦怠”的声音，一方面可能环境所致，一方面则是工作有了一定年限后大家或多或少都会遇到这样的困扰。 总结起来大概有这么几种情况： 1、早上起不来，天天犯困，尤其是痛苦周一 2、工作内容很没成就感，完全没动力上进 3、因复杂的人际关系，而对工作也产生厌倦 4、纯粹不想工作，厌恶工作的…",
+        "commentHighlight": "前面讲的还好，最后链接忽略。",
+        "url": "https://www.zhihu.com/question/630020807/answer/3297262481?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么工作很累?累有哪些类型?该如何恢复?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 138,
+        "excerpt": "《黄帝内经》有言：“神劳则魂魄散，志意乱；精劳则目盲，耳闭，气乱于内。” 累可以分为两种：一种是神劳，心神终日紧绷、思虑过度，导致体内气机阻滞不通；一种是精劳，精血持续耗损、根基亏虚，导致身体元气透支。 两种疲惫的成因截然不同，找不对根源，就用错了恢复方式。 气机之累，动则通 最常见的疲惫，大多是气…",
+        "commentHighlight": "那我可能就是久坐带来的……",
+        "url": "https://www.zhihu.com/question/21345616/answer/2062897580988691153?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "一个能拯救大脑的“邪修恢复术”,只需 10 分钟,真的很有效!!!",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 59,
+        "excerpt": "对于久坐办公族，闭目养神还能改善颈椎健康。长时间低头看屏幕导致的“上交叉综合征”，可通过闭眼时的头部缓慢转动（每次 10 圈，每日 3 组）来缓解。 同时，闭眼时的“精神畅游”能激活大脑的默认网络，促进创造力产生—— 3M 公司的创新部门就鼓励员工进行“ 15 分钟闭眼创意时间”，许多突破性方案诞生…",
+        "commentHighlight": "瑜伽和冥想的机理吗",
+        "url": "https://zhuanlan.zhihu.com/p/2004216351611430386?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "love": [
+      {
+        "title": "为什么你一谈恋爱就会情绪不稳定?",
+        "authorName": "沈曼老师",
+        "authorBadge": "心理咨询师基础培训合格证书持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 222,
+        "excerpt": "为什么很多人单身的时候感觉自己特别独立，什么都能搞定，情绪也很稳定，可一旦谈了恋爱，就好像完全变了一个人，整天敏感多疑、内耗纠结，情绪起伏很大？ 这一切的原因并不能简单归结为恋爱脑、缺爱、内核不稳定，而是有着2个关键的问题没有解决，相信你看完就会恍然大悟。 1、 你内心深处对自我价值的评判并不坚定 …",
+        "commentHighlight": "挽回泥蚂比啊",
+        "url": "https://zhuanlan.zhihu.com/p/485387366?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "当一段感情总让你患得患失,请跳出来看清真相,再来确定爱不爱",
+        "authorName": "成长视觉",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 202,
+        "excerpt": "其次，分清责任的边界，不要试图为别人的情绪负责，也不要让他人为自己的情绪负责。 为什么你会觉得，对方的开心与不开心都是因为你？ 这是我们内心没有长大的表现。在小孩子的心里，总是会认为别人的开心与不开心都是自己造成的。这种现象在心理学上叫做自恋。 就像虹雪那样，只要对方不高兴，她便会觉得是因为自己的因…",
+        "commentHighlight": "我跟前男友一起的时候完全不会，跟现男友就会。跟遇到的人也有关系。",
+        "url": "https://zhuanlan.zhihu.com/p/116122116?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "kindness": [
+      {
+        "title": "讨好型人格如何停止过度付出?",
+        "authorName": "敏而向上",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 115,
+        "excerpt": "于是你温和而坚定的拒绝「抱歉，如果帮了你，我手头上的工作就无法完成，实在没办法帮你这个忙」。 拒绝后你安心继续自己的工作，没有因为这次拒绝而感到不安或愧疚。因为，你的感受同样值得被重视。 2.把注意力转回自身 讨好型的人总是优先满足他人需求，习惯性忽略自己。 由于天气冷的原因，聚餐时大家一致选择吃火…",
+        "commentHighlight": "边界是针对讨好型人格的有效方法哦！自己要设定底线，就不会让自己陷入被动局面啦",
+        "url": "https://www.zhihu.com/question/2042801608875053379/answer/2098681276328948959?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "「讨好型人格」如何学会拒绝?哪些心理学方法能帮我们守住边界还不伤感情?",
+        "authorName": "敏而向上",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 92,
+        "excerpt": "讨好型人格想要学会拒绝并守住边界，核心不在于变得「冷漠」，而在于重建自我价值感和掌握非防御性的沟通技巧。心理学研究表明，讨好往往是一种为了获得安全感或避免冲突的应激反应。而非真正的善良。 以下是几个具体且可操作的心理方法，帮助你在不破坏关系的前提下温和而坚定地说不： 1.认知重构：区分「拒绝请求」与…",
+        "commentHighlight": "温和拒绝➕态度坚定",
+        "url": "https://www.zhihu.com/question/1887798147180394295/answer/2049810830334730455?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "如何摆脱我的讨好型人格?",
+        "authorName": "中年不抓狂",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 85,
+        "excerpt": "但是你以为你委屈自己对方就会觉得你通情达理吗？ 错，对方只会觉得你太软弱，他是不会真正尊重你的，他的内心对你其实是充满俯视，甚至是鄙夷的。 大冰教大家，拒绝不用找一堆理由，就直接说“不行”“不方便”，越简单越好。 比如同事让你代收快递、帮着甩锅，不用不好意思，直接拒绝就行。 刚开始不敢，可以从低风险…",
+        "commentHighlight": "拒绝的时候直接了当的拒绝，不用找很多理由，解释越多，没有分寸感的人还会要求你克服这些问题",
+        "url": "https://www.zhihu.com/question/520414405/answer/2018796564383037266?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "social_intelligence": [
+      {
+        "title": "高敏感人群如何自洽?",
+        "authorName": "白鸽鹰",
+        "authorBadge": "机械硕士在读",
+        "authorityLevel": "4",
+        "voteUpCount": 72,
+        "excerpt": "敏感是一种天赋，但驾驭这种天赋需要一颗强大的内心。 一、什么是高敏感？ 美国心理医生兼研究员伊莱恩·艾伦首次引入了“高度敏感型人格”这一概念，并给出了它的定义。“高敏感体质（HSP）”不是一种疾病或状态，而是一种比较稳定和持久的人格特征，在学术界也被称为“感觉加工敏感”。 高敏感不是缺陷，而是一种独…",
+        "commentHighlight": "自评:我属于高敏感的人。",
+        "url": "https://www.zhihu.com/question/1914119738524701474/answer/1927636348338155539?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "对于高敏感的人,一定要学会“课题分离”",
+        "authorName": "烟火人间",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 43,
+        "excerpt": "对于高敏感的人，一定要做到“课题分离”，何为“课题分离”？课题分离是心理学里的一个重要概念，它指的是区分“谁的课题”（即谁需要完成的任务 或对某件事负责），从而减少关系中的困扰，专注于自己能控制的部分，就是你的事，分清楚那些是别人的事， 那些是自己的事，并界定清楚，建立边界意识。 自己的课题：你能够…",
+        "commentHighlight": "送出一个礼物～",
+        "url": "https://zhuanlan.zhihu.com/p/1928119820110521883?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "teamwork": [
+      {
+        "title": "团队内部沟通效率低下,管理者该如何有效破局?",
+        "authorName": "巴洛克",
+        "authorBadge": "二级建造师执业资格证书持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 51,
+        "excerpt": "沟通既是信息传递的过程，又是感情交流的过程。 一般来说，职场沟通要具备三个条件： 1、明确的沟通目标； 2、要达成共同的协议，只有达成了协议才算完成了一次沟通，否则，不能称之为成功的沟通。 3、沟通的信息、思想和情感。即沟通的内容不仅仅是信息，还应包括沟通双方的思想与情感。 认真看了题主的描述，团队…",
+        "commentHighlight": "灵活接受处理反馈信息",
+        "url": "https://www.zhihu.com/question/1981323236798137712/answer/1982326322505197400?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "fairness": [
+      {
+        "title": "请问大家是如何解决精神内耗的?",
+        "authorName": "实践出真知",
+        "authorBadge": "健身话题下的优秀答主",
+        "authorityLevel": "4",
+        "voteUpCount": 80,
+        "excerpt": "既然心理负担太重。 心理负担的来源是何处？ 两个方面，源自别人，源自自己。 那从这四个方面降低负担就可以了。 1，不轻易对别人承诺。 永远要明白一点，让你内耗的事儿，都是力所不及，还心里惦念的。 从别人那获得的负担也是如此。生活中，我们太容易因为面子、因为不好意思、因为一时冲动，就轻易应允他人的请求…",
+        "commentHighlight": "说到我心坎了",
+        "url": "https://www.zhihu.com/question/556227278/answer/1906372054460130583?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "怎么样做到真正的不内耗?",
+        "authorName": "卡卡",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 70,
+        "excerpt": "最重要且有效的动作其实是疯狂行动。 首先你需要具备解决问题的态度，不把思绪过多的放在想这件事上面，多去动手解决实际问题。 遇到一些困扰你的事情，尽快想通，不要太在意别人的看法。 有句话说的很好：做具体的事，爱具体的人，过具体的生活。人一旦具体，焦虑就会模糊。 人一旦焦虑，就会内耗和拖延。 可以把那些…",
+        "commentHighlight": "想办法提升自己解决问题的能力吧。内耗主要原因是有些东西无法解决，所以说就内耗，但是当你有足够的实力去解决问题的时候，你就不会再内耗。",
+        "url": "https://www.zhihu.com/question/499351260/answer/2101633719303942743?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "我期待变成自信充满生命力的人,该怎样去改变现在每天漫无目的的内耗和懒惰?",
+        "authorName": "陌晞",
+        "authorBadge": "中国舞蹈家协会教师资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 60,
+        "excerpt": "很多人其实都有这样的一个困境哈，就是心里向往鲜活自信的状态，现实却困在反复的内耗、还有拖延懒惰的循环里。 一边对自己抱有很高的期待，一边却又迟迟无法行动，不断的自我否定，陷入想得多做得少的恶性循环里。 其实内耗与懒惰不全是意志力的薄弱，更多是内心能量被过度的消耗，缺少落地的一个行动路径。 所以想要重…",
+        "commentHighlight": "人生路漫漫，一步一步来吧",
+        "url": "https://www.zhihu.com/question/2001293902171358478/answer/2107193963455292668?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "leadership": [
+      {
+        "title": "有哪些真理是结婚以后才悟出来的?",
+        "authorName": "知秋",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 349,
+        "excerpt": "2. 很不客气的说一下：在现在我们的社会当中，还没有普遍接受“家庭主妇”和“家庭煮夫”，我们现在婚姻当中的话语权大小，依旧和收入呈正相关。所以，宁可咬咬牙请阿姨或者麻烦父母，也要让自己有一份独立的收入——被“圈养”的代价，就是完全丧失话语权，不被尊重和平等对待。 3. 这个人当初是什么样子，之后大概…",
+        "commentHighlight": "伤心，不敢结婚了",
+        "url": "https://www.zhihu.com/question/66844426/answer/1829218081?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "作为领导,总是忍不住亲力亲为,如何才能真正学会放权和授权?",
+        "authorName": "念一",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 283,
+        "excerpt": "一个人的精力是有限的，时间也是有限的。 如果大小事情都要自己动手，结果必然是大事抓不住，小事做不完，自己精疲力竭，下面干部也得不到锻炼，工作反而做不好。 个人体会：领导的时间更加的宝贵，因为职位给予的权利，能够产生更大的效应，如果忙于具体事务，就是浪费资源，这其实是失职的表现，并且这也不利于下属的成…",
+        "commentHighlight": "这么好的文章为啥没有评论？",
+        "url": "https://www.zhihu.com/question/1974075018125280551/answer/2032364748629595632?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么事必躬亲的管理者未必是称职的管理者?",
+        "authorName": "筱宁升值计",
+        "authorBadge": "教师资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 84,
+        "excerpt": "一流管理者懂得授权，充分调动员工的积极性，提高效率。 哈佛商学院的领导学教授约翰科特总结管理者应该： 首先是确立方向、计划和预算； 其次是结盟、组织和配备人员； 再次是激励他人与控制和解决问题； 最后是创建领导文化。 管理者事必躬亲看上去尽心尽责很“勤政”，但是混淆了“个人贡献”和“管理贡献”，不清…",
+        "commentHighlight": "适当放权很有必要",
+        "url": "https://www.zhihu.com/question/433140930/answer/1960323220960941415?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "forgiveness": [
+      {
+        "title": "你会原谅那个权衡利弊后放弃你的人吗?",
+        "authorName": "执素",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 88,
+        "excerpt": "当被一个人“理性计算”后放弃 那种被物化 被否定的痛苦比单纯的情感破裂更锋利 更刺痛 因为它直接否定了人的“不可替代性” 当对方把你的价值放在天平上称量（经济条件 情绪价值 未来发展 等）你会感觉自己就像一件被评估后“退货”的商品 这种“工具化”的对待 表现为的是对过去感情的全盘否定 和一个人对“爱…",
+        "commentHighlight": "智者不入爱河",
+        "url": "https://www.zhihu.com/question/12242964851/answer/1925600609144378536?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "总拿过去的伤痛惩罚现在的自己,值得吗?",
+        "authorName": "拉斐尔心理",
+        "authorBadge": "四川大学 心理学硕士",
+        "authorityLevel": "4",
+        "voteUpCount": 53,
+        "excerpt": "如果他被过去彻底困住，意义疗法就不会以这种方式诞生；但他选择了不让过去垄断未来。 那意义疗法怎么回答“值不值得”？ 弗兰克尔的回答很直接：不值得。理由有三。 其一：因为沉溺过去，等于放弃了你此刻唯一还拥有的自由。 弗兰克尔从不美化苦难，他说过，如果可以避免，受不必要的苦毫无意义。过去改变不了，但人最…",
+        "commentHighlight": "当然不值得",
+        "url": "https://www.zhihu.com/question/2097973345023272288/answer/2099131882793329294?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "原谅伤害过自己的人有何意义?",
+        "authorName": "西西解忧屋CEN",
+        "authorBadge": "社会工作者职业资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 40,
+        "excerpt": "你可以不原谅、不和解、不往来——但要放下。原谅是给别人的，放下是给自己的；前者不是必须，而后者却是必要。 为何要放下？是不是便宜了他？放下是为了放过自己：斩断内耗，收回被旧事占用的心理能量。 为什么有人对过去耿耿于怀？心理学给出了清晰的答案。 减少挂账心理事件，不要拖泥带水。 蔡格尼克效应（Zeig…",
+        "commentHighlight": "原谅别人，不是代表接受允许别人的伤害你的行为，而是与他做心理和生理上的切割，用原谅不够准确，是让自己从那套他为你设定好的对你没有益处的相处模式中脱离出",
+        "url": "https://www.zhihu.com/question/2075632797235074270/answer/2090113842177167657?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "humility": [
+      {
+        "title": "缺乏配得感的根源与重建之路:从自我怀疑到真正自信",
+        "authorName": "社恐狗",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 60,
+        "excerpt": "这几天和朋友讨论为什么男人在两性交往中没有配得感，一触及到这个话题就感觉不是三言两语能说完的，基本上属于泡妞的核心了。 一些人可能会告诉你：她只是化了妆，卸了妆的颜值水平说不定还不如你；更极端一点的甚至会建议你去多洗几次脚。但是在没有配得感当中挣扎的兄弟们应该都清楚，这些解释和方法根本没用。 其实缺…",
+        "commentHighlight": "良作无人说得真好",
+        "url": "https://zhuanlan.zhihu.com/p/1916471652008583796?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "职场人会普遍存在「冒名顶替综合征」吗?为什么我们总陷入「不配得」的焦虑中?",
+        "authorName": "职场倾听师",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 50,
+        "excerpt": "又在知乎新学了一个词「冒名顶替综合征」，客观上具备能力，却始终觉得自己“名不副实”、是冒名顶替，这就是「配得感」低呗，终极原因是不自信，是对未知的工作充满恐惧，害怕自己做不好。 很多职场新人都有这种心理！ 他们常常习惯性放大未知的困难，并将可能的后果「灾难化」，过度追求完美主义。 实际上，能力完全能…",
+        "commentHighlight": "懂得了道理还是需要历练，才能慢慢减少这种不配得感。",
+        "url": "https://www.zhihu.com/question/1908214850770960477/answer/1909622125943316751?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "一个人的自信从根本上来说靠的是什么?",
+        "authorName": "王艳",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 45,
+        "excerpt": "靠的是什么都敢做，什么都可以接受，什么都不在乎！ 1.在心理学上，一个人相信自己应该得到什么样的信念，就是“配得感”，这是自信的一个重要条件。 高配得感:“我很好-我值得-拥有”正向循环 低配得感:“我不好-我不配-得不到”负向循环 2.“配得感=好运气” 拥有高配得感，就拥有了好运气 你觉得你配得…",
+        "commentHighlight": "配得感，拥有配得感会让我们生活的更加自信，更加成功",
+        "url": "https://www.zhihu.com/question/491729132/answer/1901301806727958848?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "prudence": [
+      {
+        "title": "做事畏畏缩缩,懦弱,没有底气,害怕做错怎么办?",
+        "authorName": "杪秋",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 208,
+        "excerpt": "因为你把不确定等同于危险。 你不知道那句话说出来会发生什么，所以你不敢说。 你不知道那件事做下去会怎样，所以你不敢做。 你不知道那条路通向哪里，所以你不敢走。 你只敢走自己走过的路，说自己说过的话，做自己做过的事。 但这个世界本身就是不确定的。 你出门有可能被车撞，你吃饭有可能被噎着，你睡觉有可能做…",
+        "commentHighlight": "写的很好",
+        "url": "https://www.zhihu.com/question/384046953/answer/2008446463450059400?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "做事畏畏缩缩,懦弱,没有底气,害怕做错怎么办?",
+        "authorName": "王尔嘚",
+        "authorBadge": "互联网行业 从业者",
+        "authorityLevel": "4",
+        "voteUpCount": 54,
+        "excerpt": "但如果你总是试图一直让自己处在对的位置上，你会怎么办？你会努力让自己不犯错。但犯错是必然的，那又怎么才能不犯错呢？一个方法是什么都不做。因为不做就不会错。所以你看到很多人都是高认知穷人。他们对事情总是夸夸其谈，纵横捭阖，但从来不会去做。原因正是如此。 另一个方法就是只做对的事。有人说这也错了？对！为…",
+        "commentHighlight": "",
+        "url": "https://www.zhihu.com/question/384046953/answer/3302661597?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "当一个人因为害怕失败而不敢开始或尝试时,应该如何克服这种恐惧?",
+        "authorName": "无忧",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 34,
+        "excerpt": "・把失败了就是我不行，在脑海里换成「真棒又排除了一个错误选项！」 把失败当成积累经验数据的过程，一次失败就排除了一个错误选项，离正确答案又进了一步。 2.接纳不完美，渴求完美是我们通病，也是我们进步的阶梯 想要把一件事做得更好更完美，说明你对自己有要求，但是要求必须完美，没人能做到，只能加重对可能失…",
+        "commentHighlight": "",
+        "url": "https://www.zhihu.com/question/1966825116571787945/answer/2009960257896595878?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "self_regulation": [
+      {
+        "title": "总在睡前「报复性熬夜」,从心理学角度看,人们究竟是在「报复」什么?为何戒不掉?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 120,
+        "excerpt": "因而，这个词汇的重点在「拖延」，而非「报复」。 现实中的拖延症，是你越是觉得要完成你的工作，越是磨蹭，越是忍不住刷手机、看剧、发呆，就是无法工作，时间一份一秒过去，焦虑越来越强，压力越来越大，可你就是没法工作。 现在，你把上面文字中的「工作」改成「睡觉」，再体会一下，是不是与「报复性熬夜」一模一样？…",
+        "commentHighlight": "点个收藏，下次拖延的时候再看",
+        "url": "https://www.zhihu.com/question/15224318473/answer/1888285653306962021?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "什么是「报复性熬夜」,如何克服这种现象?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 113,
+        "excerpt": "@知识库 「报复性熬夜」（Revenge Bedtime Procrastination），不是为了学习或者工作死线而肝的夜晚，这种「自愿性」熬夜说穿了其实是「拖延症」的一个分支领域。2014年的时候，荷兰乌特勒支大学临床心理学系的Kroese教授团队在Frontiers in Psychology…",
+        "commentHighlight": "能不能赘述一下 真不知道该看什么书好",
+        "url": "https://www.zhihu.com/question/459199864/answer/1885922210?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么熬夜的习惯这么难改,有什么心理学或科学解释吗?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 91,
+        "excerpt": "谢谢邀请！ 前段时间有个词特别火：报复性熬夜！ 北京师范大学心理学部心理健康服务中心咨询师李初曦认为，年轻人的报复性熬夜实则是一种过度补偿的行为，年轻人白天时对控制时间的需求未被满足，于是便一次次地利用夜晚来实现自己之前没有被满足的需要。 其次，报复性熬夜也与上瘾行为相关，不少年轻人虽然知道熬夜存在…",
+        "commentHighlight": "为啥我感觉我熬夜可以治疗拖延呢，就属于那种短暂的，熬夜之后好像心里没有什么负担，然后做事情就不会感觉到有压力………我很好奇，这是个什么心理？我担心这样",
+        "url": "https://www.zhihu.com/question/373682623/answer/1031218004?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "appreciation_of_beauty": [
+      {
+        "title": "“先完成,再完美”:三步操作,教你摆脱完美主义造成的拖延症",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 200,
+        "excerpt": "2、“把帽子扔过墙去”，只管去做 有一个经典的励志故事，讲的是在犹豫不决的时候，“先把帽子扔过墙去”，也就是先让自己开始做起来，然后逼着自己想办法继续。万事开头难，很多事情难就难在迈出第一步。 不要等到自己有意愿和感觉的时候才开始。许多拖延者都期盼能够在他们感到无所畏惧、信心满满、准备充分或者情绪激…",
+        "commentHighlight": "假设今天本来有了一个很不错的规划，但是一点点小差错（比如失眠导致起不来）导致今天第一个任务没法完成，接下来的任务也不会想完成了。",
+        "url": "https://zhuanlan.zhihu.com/p/88264886?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "怎样完美战胜拖延症?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 144,
+        "excerpt": "张朝阳曾分享过一个根治拖延的顶级思路：不想做事的时候，别硬逼自己动手，先在大脑里把整件事过一遍细节。 仔细琢磨第一步该干嘛，流程怎么走，哪里容易卡壳，卡住怎么解决。当你把一件陌生，繁琐，让你害怕的事，在脑子里推演得清清楚楚，大脑神经会慢慢变得兴奋。 等到你对这件事足够熟悉、不再抗拒，根本不用靠意志力…",
+        "commentHighlight": "收藏了！之前刷到过张朝阳抗抑郁的一个访谈视频，借答主的启动，聊聊认知神经学视角的底层，为什么我们总卡在完美主义1、先清空前额叶的缓存：前额叶的工作记忆",
+        "url": "https://www.zhihu.com/question/2074222945971463385/answer/2089391688007657201?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么你越追求完美无缺,做事反而越拖延甚至问题百出?",
+        "authorName": "知乎用户",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 100,
+        "excerpt": "这是一个非常经典的心理学悖论，我之前也关注过「完美主义的陷阱」。简单来说，完美主义不是对卓越的追求，而是对失败的恐惧。 这三种心态导致拖延和问题百出，主要源于以下三个心理机制： 1.全或无的思维（All-or-Nothing Thinking） 完美主义者往往认为：要么做到100分完美，要么就是0分…",
+        "commentHighlight": "涨知识了",
+        "url": "https://www.zhihu.com/question/2058871734250509376/answer/2059221076102714353?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "gratitude": [
+      {
+        "title": "面对同事借钱不还、过度倾诉私事等情况,如何建立合适的「职场心理安全距离」?",
+        "authorName": "好人缘",
+        "authorBadge": "经济专业技术资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 87,
+        "excerpt": "问题是你和同事之间的距离一直是默认形成的。他发出了愿意走近的信号，自然地走近你，你却没有拒绝；他问你借钱，你没有拒绝；同事跟你倾诉，你也没有表现出不愿意听。你每一次的退让，都让同事认为你并不反感。这个距离是你的同事一步一步试探出来的，你压根就没有给到他明确的信号。你其实并不喜欢这样，所以你要建立安全…",
+        "commentHighlight": "钱真的不能随便借",
+        "url": "https://www.zhihu.com/question/1916181432809791641/answer/2109539936605098039?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "面对同事借钱不还、过度倾诉私事等情况,如何建立合适的「职场心理安全距离」?",
+        "authorName": "不发胖只发财",
+        "authorBadge": "教师资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 54,
+        "excerpt": "那时候感觉人都有困难的时候，暂时帮一下没事，后来过了一年后和他提了一嘴，总是答应的很好从来不换，最后200块钱算是买个教训吧。 一喜欢过度倾诉、习惯性卖惨的人，大多不是真的一时困难，而是习惯性透支别人的善意。 1⃣️刚上班的时候，一位并不熟悉的同事，刚加上微信就直接开口借钱，数额还不小。我当即表示手…",
+        "commentHighlight": "一开始就拒绝，后面就没有那些事啊！",
+        "url": "https://www.zhihu.com/question/1916181432809791641/answer/2094740402599477563?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "hope": [
+      {
+        "title": "你以为的拖延,其实是超高效时间管理的利器",
+        "authorName": "郭先生",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 64,
+        "excerpt": "我最早给这篇文章起的名字是“时间管理的方法”，但当我深入思考时间后，我发现只要会拖延，就能掌握超高效时间管理最重要的精髓。 如果你和我一样习惯于拖延，其实就已经具备了时间管理最需要的能力。 在生活中，我经常拖延。拖延导致我的生活有时候像是在疯狂地飙车，或者是在极限的边缘，但这也确实为我创造了更多的时…",
+        "commentHighlight": "被自己的拖延害s了😭，感谢分享，明天就试试你的方法",
+        "url": "https://zhuanlan.zhihu.com/p/18466727233?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "为什么每天时间都不够用,有什么时间管理的方法?",
+        "authorName": "蒲公英帅妈",
+        "authorBadge": "教师资格证持证人",
+        "authorityLevel": "4",
+        "voteUpCount": 32,
+        "excerpt": "哈佛学霸李柘远曾提出：时间管理的核心不是挤时间，而是分配注意力。就像芒格，等人的间隙也会用来阅读。做家务时可以听书，但碎片化输入不能替代深度思考。不要用战术上的勤奋掩盖战略上的懒惰，输入再输出，学习才真正有效。 1.用「4+4+3」分段法，防止一段翻车，全天摆烂 我们可以借鉴清华博主的「4+4+3」…",
+        "commentHighlight": "我现在除了中午都没有大块的时间",
+        "url": "https://www.zhihu.com/question/15366294614/answer/2087244890816172109?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "humor": [
+      {
+        "title": "如何能变得幽默,接得住别人开玩笑的话,不至于尴尬?",
+        "authorName": "亚马逊Kindle",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 1985,
+        "excerpt": "第二，甩完包袱，说出笑点之后一定要干脆利落地打住，不能去解释笑话。新手如果没讲好笑话，比较容易心虚，讲完了还解释半天，其实完全不用。 套路二：敢于自嘲 前文说过幽默的机理之一是优越感，这也就解释了自嘲在幽默感培养中的重要性。 自嘲是一种高级的幽默，本质就是用自己的不开心让别人开心，通过戏谑的方式把自…",
+        "commentHighlight": "分析得很好哎。但是感觉我的幽默一般是直接张口就来了 脑袋很快能想到",
+        "url": "https://www.zhihu.com/question/25368703/answer/1157098335?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "“我经常自嘲,到底好不好?”| 有关“自嘲”的科学",
+        "authorName": "KnowYourself",
+        "authorBadge": "社会心理学等 6 个话题下的优秀答主",
+        "authorityLevel": "4",
+        "voteUpCount": 442,
+        "excerpt": "尤其是在一些社会文化中，谦逊从小被作为美德教育，成为一个人性格的组成部分，与人接触中会不自觉的展现出来。 这一类人习惯用开玩笑的方式调侃自己的缺点和不足，在释放焦虑和失望的同时，又避免显得太过矫情。 有个朋友最近聊起她的暗恋对象，听到那些暧昧不清的细节，我激动的说有戏了有戏了！可她却丧丧地说：“不至…",
+        "commentHighlight": "但是我比较苦恼 因为有些人自嘲就是完全不介意 已经看开了 但是有的人自嘲就是比较自卑 别人说的话就会很受伤 以前别人老拿我相貌开玩笑 那时候我就很自卑",
+        "url": "https://zhuanlan.zhihu.com/p/161702871?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "心理防御机制(psychological defense mechanism )",
+        "authorName": "潦草小狗",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 51,
+        "excerpt": "幻想（fantasy） 当人无法处理现实生活中的困难，或是无法忍受一些情绪的困扰时，将自己暂时离开现实，在幻想的世界中得到内心的平静和达到在现实生活中无法经历的满足，称为“幻想”。与常说的“白日梦”相似，例如，工人柯金上班时，被领班无理地骂了一顿，十分愤怒，但位居人下，无法可施，同家途中，他买了一张…",
+        "commentHighlight": "请问合理化防御机制中的推诿有文献来源吗",
+        "url": "https://zhuanlan.zhihu.com/p/401551632?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ],
+    "spirituality": [
+      {
+        "title": "当人生突然陷入虚无主义后应该如何自救呢?",
+        "authorName": "墨苍离",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 260,
+        "excerpt": "大脑的意义感经常被误以为靠哲学和思辨产生。 其实，意义感靠「行动-反馈-预测更新」这个循环维持。 简要而言是这样： 你做一件事，世界给你反馈，你的大脑更新对这件事的预期，多巴胺系统在这个过程中标注「这个值得继续」。 当这个循环流畅运转时，你正在制造意义。 虚无感实际上，是这个循环的多个环节同时卡住了…",
+        "commentHighlight": "实践是检验真理的唯一标准",
+        "url": "https://www.zhihu.com/question/2065138460525073278/answer/2069214898454897516?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "你是否有过万念俱灰的时刻?绝境重生的核心:消除模糊,主动自救",
+        "authorName": "花间一壶酒",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 54,
+        "excerpt": "今年六月，我几乎扛下了普通人一辈子都未必会遇到的连环暴击。 母亲癌症晚期需要手术、我自己确诊双癌、背负房贷的房子面临法拍、深耕多年的高管工作被突然辞退、多年的感情宣告结束。 这些事，随便拎出任何一件，都足以压垮一个普通人。可当所有苦难密密麻麻叠加在我身上时，我却意外地平静，甚至在外人看来，我依旧是那…",
+        "commentHighlight": "您真的辛苦了，也真的太厉害了，我同样认为这个世界上如果只有一个人能救我，那一定是我自己。",
+        "url": "https://zhuanlan.zhihu.com/p/2108646515078083084?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      {
+        "title": "人在迷茫的时候怎么调整?",
+        "authorName": "王拙之",
+        "authorBadge": "",
+        "authorityLevel": "4",
+        "voteUpCount": 46,
+        "excerpt": "先给大家说一个最直接的办法：人在迷茫的时候，别胡思乱想，答案就一个，去做事，做事就能驱散迷茫。 为什么做事能驱散迷茫？大概有这么几点： 第一，做事会让你彻底踏实下来，不会整天陷在情绪里内耗； 第二，做事有实际的反馈，不会让你心里空落落的，浑身空虚； 第三，把眼前的问题一个个解决掉，你会真切觉得，这一…",
+        "commentHighlight": "感谢，看完后的确明悟了一些。但心中依旧有疑问，我感觉自己现在就像是无根浮萍，就像作者说的一样，没有目标，如果把修行当作一个根，那么这个根本身的意义我现",
+        "url": "https://www.zhihu.com/question/659681315/answer/2026727912322217190?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    ]
+  }
+}

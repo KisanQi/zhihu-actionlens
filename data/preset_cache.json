@@ -1,0 +1,630 @@
+{
+  "builtAt": "2026-11-28T01:00:03.448Z",
+  "model": "grok-4.7",
+  "presets": {
+    "preset_collector": {
+      "dilemmaText": "想把事情做到最好，开了好几个窗口对比各种方案、搜集了一堆避坑指南，越看越觉得都有漏洞，离死线越来越近却还没真正动手。",
+      "diagnosis": {
+        "overused": {
+          "id": "judgment",
+          "ipipKey": "Judgment/Open-mindedness／判断力",
+          "zhName": "判断力",
+          "enName": "Judgment",
+          "virtueZh": "智慧与知识",
+          "optimalTag": "多维权衡、理性求证",
+          "overuseTitle": "分析瘫痪（左右互搏内耗）",
+          "overuseSymptom": "能把每个选项的利弊正反推演得滴水不漏，自己把自己辩倒十回，算力全烧在比较上，一步都没迈出去。",
+          "stateMood": "overthinking"
+        },
+        "coOverused": {
+          "id": "prudence",
+          "zhName": "审慎",
+          "enName": "Prudence",
+          "overuseTitle": "灾难化防御（还没出发先算一百种死法）"
+        },
+        "suppressed": {
+          "id": "valor",
+          "zhName": "勇敢",
+          "enName": "Bravery",
+          "virtueZh": "勇气",
+          "optimalTag": "直面冲突、果敢破局",
+          "underuseTitle": "回避退缩",
+          "microAction": "在按下发送/冲锋前强制深呼吸 90 秒，只问自己一句：“我真正想拿到什么结果，而不是争哪口气？”"
+        },
+        "topFive": [
+          {
+            "id": "judgment",
+            "zhName": "判断力",
+            "enName": "Judgment",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 96,
+            "zone": "overuse"
+          },
+          {
+            "id": "prudence",
+            "zhName": "审慎",
+            "enName": "Prudence",
+            "virtueZh": "节制",
+            "color": "#10b981",
+            "intensity": 87,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "perseverance",
+            "zhName": "毅力",
+            "enName": "Perseverance",
+            "virtueZh": "勇气",
+            "color": "#ef4444",
+            "intensity": 46,
+            "zone": "optimal"
+          },
+          {
+            "id": "humility",
+            "zhName": "谦逊",
+            "enName": "Humility",
+            "virtueZh": "节制",
+            "color": "#10b981",
+            "intensity": 40,
+            "zone": "optimal"
+          },
+          {
+            "id": "spirituality",
+            "zhName": "意义感",
+            "enName": "Spirituality / Meaning",
+            "virtueZh": "超越",
+            "color": "#f59e0b",
+            "intensity": 40,
+            "zone": "optimal"
+          }
+        ],
+        "headline": "「越看越觉得都有漏洞」，挑错已经替你挡住了动手。",
+        "mechanism": "【判断力】平时帮你看清方案里的真问题，少走弯路。此刻它停在找漏洞上，把【勇敢】压住了，手一直没落下去。",
+        "counterIntuitiveRx": "拿硬币正面定 A、反面定 B，抛出的瞬间观察自己心里希望还是失望——3 秒锁死那个选项，24 小时内不准复盘。",
+        "manualCard": {
+          "archetypeTitle": "判断力满格 · 审慎驱动型",
+          "factoryAdvantage": "多维权衡、理性求证 × 未雨绸缪、稳健避坑",
+          "overheatWarning": "当陷入「分析瘫痪（左右互搏内耗）」时，会表现为沉默死磕或疯狂搜集信息，请勿催促讲大道理。",
+          "rebootButton": "帮我把目标砍到最小一步，用【勇敢】推我先交一个 60 分草稿。",
+          "bestPartnerHint": "最适合搭配【勇敢】与行动快的行动派拍档互补。"
+        },
+        "zhihuSearchQueries": [
+          "想把事情做到最好，开了好几个窗口对比各种方案、搜集了一堆避坑指南，越看越觉得都有漏洞，离死线越来越近却还没真正动手。",
+          "离死线越来越近却还没真正动手"
+        ],
+        "engineSource": "model_reading",
+        "quote": "越看越觉得都有漏洞",
+        "evidence": "",
+        "sameKind": "想完美才敢动手的人",
+        "crossroad": {
+          "roads": [
+            "关掉对比直接开写",
+            "继续找完所有参考"
+          ]
+        }
+      },
+      "prescriptions": [
+        {
+          "title": "一件事计划了很久,临近开始做的时候内心总有点害怕,觉得没有准备好,有什么方法可以突破吗?",
+          "authorName": "月半同学",
+          "authorBadge": "",
+          "authorityLevel": "4",
+          "voteUpCount": 60,
+          "excerpt": "很多人都会在计划快开始的时候突然觉得有点不安，觉得自己好像什么都没准备好，或者担心结果不如预期，就越来越犹豫，越来越难以开始行动 这种情绪其实是非常常见的，尤其是在面对未知和挑战的时候， 居安思危是一个好的思维方式，但是如果对未来的担忧超越了应该的限度，那就成了负担， 让我们难以开始行动的负担 【一…",
+          "commentHighlight": "确实需要警惕完美主义陷阱。",
+          "url": "https://www.zhihu.com/question/1957723241608122669/answer/1959255137177538617?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "把“没准备好、怕不完美”当成负担，先开始而不是再等",
+          "why": "你开一堆窗口找漏洞，就是怕做不到最好，死线却已经近了"
+        },
+        {
+          "title": "这种看似爱自己的行为,其实在慢慢消耗你",
+          "authorName": "壹心理",
+          "authorBadge": "社会心理学等 7 个话题下的优秀答主",
+          "authorityLevel": "4",
+          "voteUpCount": 56,
+          "excerpt": "所以今天，壹心理想和大家聊聊：这种看似爱自己，其实却在慢慢消耗你生命活力的行为——过度准备。 其实，你不是真的在准备 很多时候，我们以为自己在为某件事情而努力准备，其实反而是在为自己“不想做这件事情”找借口。 不知你们有没有发现：当我们想做一件事情时，最轻松的阶段往往是准备阶段。 比如，当我们决定减…",
+          "commentHighlight": "过度准备就是给自己延迟开始找的借口",
+          "url": "https://zhuanlan.zhihu.com/p/2027712032288294637?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "认出过度准备是给不想开始找的借口，从准备转到真做",
+          "why": "你搜集避坑指南最轻松，真正交出去的那件事还没动"
+        },
+        {
+          "title": "执行力——最难在于不敢开始",
+          "authorName": "当时明月在",
+          "authorBadge": "新知答主",
+          "authorityLevel": "4",
+          "voteUpCount": 128,
+          "excerpt": "前几天我写了这篇文章后，有小伙伴来找我询问更具体的一些细节。 针对这些问题，我在补充一篇文章。 我把问题归纳成4个部分。 根据我的长期观察，大多数事情，做第一步的时候其实都不难。 比如说学英语，只需要买本书照着看。 比如说写小说，只需要你现在马上开始写。 比如说学编程，找个视频，照着搭环境，写你的第…",
+          "commentHighlight": "",
+          "url": "https://zhuanlan.zhihu.com/p/1936196828472254491?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "不再一直准备，马上写下第一句或做出第一个最小结果",
+          "why": "你这类人起步并不难，难的是还在对比方案、迟迟不写"
+        }
+      ],
+      "step": {
+        "text": "关掉对比和避坑的窗口，打开要交的文档，用15分钟只写能交出去的第一段，不改方案。",
+        "firstMinute": "关掉多余窗口，写下第一句",
+        "fromIndex": 2,
+        "sourceAuthor": "当时明月在",
+        "sourceTitle": "执行力——最难在于不敢开始",
+        "sourceUrl": "https://zhuanlan.zhihu.com/p/1936196828472254491?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      "prescriptionSource": "zhihu_preset_cache",
+      "roads": [
+        {
+          "label": "关掉对比直接开写"
+        },
+        {
+          "label": "继续找完所有参考"
+        }
+      ]
+    },
+    "preset_empath": {
+      "dilemmaText": "在团队和导师面前总是过度揣摩对方潜台词，怕让人失望、不好意思拒绝额外杂活，每天耗光精力，深夜才开始赶自己的主线。",
+      "diagnosis": {
+        "overused": {
+          "id": "social_intelligence",
+          "ipipKey": "Social/Personal/Emotional Intelligence／社交智慧",
+          "zhName": "社交智慧",
+          "enName": "Social Intelligence",
+          "virtueZh": "仁爱",
+          "optimalTag": "读懂人心、润物无声",
+          "overuseTitle": "情绪雷达过载（过度阅读空气）",
+          "overuseSymptom": "对群聊气氛、导师/领导的微表情极度敏感，一句话在输入框删改八遍才敢发，光是“揣摩潜台词”就耗光了半管血。",
+          "stateMood": "people_pleasing"
+        },
+        "coOverused": {
+          "id": "kindness",
+          "zhName": "善良",
+          "enName": "Kindness",
+          "overuseTitle": "讨好型透支（老好人内伤）"
+        },
+        "suppressed": {
+          "id": "valor",
+          "zhName": "勇敢",
+          "enName": "Bravery",
+          "virtueZh": "勇气",
+          "optimalTag": "直面冲突、果敢破局",
+          "underuseTitle": "回避退缩",
+          "microAction": "在按下发送/冲锋前强制深呼吸 90 秒，只问自己一句：“我真正想拿到什么结果，而不是争哪口气？”"
+        },
+        "topFive": [
+          {
+            "id": "social_intelligence",
+            "zhName": "社交智慧",
+            "enName": "Social Intelligence",
+            "virtueZh": "仁爱",
+            "color": "#ec4899",
+            "intensity": 96,
+            "zone": "overuse"
+          },
+          {
+            "id": "kindness",
+            "zhName": "善良",
+            "enName": "Kindness",
+            "virtueZh": "仁爱",
+            "color": "#ec4899",
+            "intensity": 87,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "humility",
+            "zhName": "谦逊",
+            "enName": "Humility",
+            "virtueZh": "节制",
+            "color": "#10b981",
+            "intensity": 51,
+            "zone": "optimal"
+          },
+          {
+            "id": "judgment",
+            "zhName": "判断力",
+            "enName": "Judgment",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 41,
+            "zone": "optimal"
+          },
+          {
+            "id": "prudence",
+            "zhName": "审慎",
+            "enName": "Prudence",
+            "virtueZh": "节制",
+            "color": "#10b981",
+            "intensity": 36,
+            "zone": "optimal"
+          }
+        ],
+        "headline": "「过度揣摩对方潜台词」说穿了，是先替别人的期待值班，自己的主线只能排夜班。",
+        "mechanism": "【社交智慧】平时帮你接住团队和导师的意思，配合更顺。此刻它读得太满，把【勇敢】压住了，杂活不好意思拒，主线只能深夜才开始。",
+        "counterIntuitiveRx": "开启“钝感保护罩”：接下来发消息只核对一遍事实清楚就立刻回车，禁止脑补对方看完后的心理活动。",
+        "manualCard": {
+          "archetypeTitle": "社交智慧满格 · 善良驱动型",
+          "factoryAdvantage": "读懂人心、润物无声 × 慷慨助人、温柔体恤",
+          "overheatWarning": "当陷入「情绪雷达过载（过度阅读空气）」时，会表现为沉默死磕或疯狂搜集信息，请勿催促讲大道理。",
+          "rebootButton": "帮我把目标砍到最小一步，用【勇敢】推我先交一个 60 分草稿。",
+          "bestPartnerHint": "最适合搭配【勇敢】与行动快的行动派拍档互补。"
+        },
+        "zhihuSearchQueries": [
+          "在团队和导师面前总是过度揣摩对方潜台词，怕让人失望、不好意思拒绝额外杂活，每天耗光精力，深夜才开始赶自己的主线。",
+          "深夜才开始赶自己的主线"
+        ],
+        "engineSource": "model_reading",
+        "quote": "过度揣摩对方潜台词",
+        "evidence": "",
+        "sameKind": "怕失望所以不敢拒的人",
+        "crossroad": {
+          "roads": [
+            "先顾手头正事再回",
+            "立刻接住对方情绪"
+          ]
+        }
+      },
+      "prescriptions": [
+        {
+          "title": "内心太敏感,太在乎别人的看法,总莫名觉得别人不喜欢自己,怎么办?能改变吗?",
+          "authorName": "知乎用户",
+          "authorBadge": "",
+          "authorityLevel": "4",
+          "voteUpCount": 54,
+          "excerpt": "也能看出哪些是和我一样，不受欢迎，却人也老实，不挑刺不找茬的人，我会主动和这样的人接触，成为当前一个阶段暂时的朋友。 因为那个时候，我还没有勇气，敢一个人，不与任何人来往。 能改变吗？肯定的答案，是可以的。 但这种改变不是短时的，需要你在生活中一步一步改变自己的认知。 先说我自己，我是从高中就意识到…",
+          "commentHighlight": "所以人一定要走一些弯路。 不然根本不知道@知乎直答",
+          "url": "https://www.zhihu.com/question/5978883687/answer/2074772786308969127?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "先跟同样老实的人做暂时的朋友，再一步步改认知",
+          "why": "你总在团队和导师面前猜潜台词，不必一个人硬扛"
+        },
+        {
+          "title": "性格(软弱,包子,不好意思拒绝别人)怎么改变?",
+          "authorName": "国产大帅锅",
+          "authorBadge": "",
+          "authorityLevel": "4",
+          "voteUpCount": 4297,
+          "excerpt": "1、不要试图做一个好人，而是要做一个有实力的人。 2、多在乎自己感受，少去迎合别人。 3、勇于发表自己的看法，不要怕自己的看法与别人有冲突。唯唯诺诺只会让人看轻你。 4、别人口头上攻击你得罪你，就要当场反击回去。不然下次他还会故技重演，而且毫无心理压力。更糟糕的是，如果你不反击，在场的人很有可能会有…",
+          "commentHighlight": "说起来容易，有些东西做起来很难，如果人经历过被权力者压迫精神虐待，再次见到不讲道理的权力者还是会露怯，这种很难克服。",
+          "url": "https://www.zhihu.com/question/25630064/answer/2080660494?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "少迎合别人，多在乎自己感受，不轻易被人使唤",
+          "why": "你不好意思拒杂活，精力耗光，主线才拖到深夜"
+        },
+        {
+          "title": "怎样婉转又礼貌的拒绝别人?",
+          "authorName": "宏桑",
+          "authorBadge": "新知答主",
+          "authorityLevel": "4",
+          "voteUpCount": 64,
+          "excerpt": "不懂拒绝别人的人，要么是不管三七二十一地答应别人，结果苦了自己，要么是一口回绝、过于斩钉截铁，事后又觉得自己太不近人情。怎么做到果断又不伤害感情，可以试试以下技巧: 1. 我很想帮你，但确实无能为力。 单纯的拒绝，并不会让人受到伤害，那些受伤了的人，都是在对“事情的拒绝”中感受到了“对人的拒绝”，他…",
+          "commentHighlight": "",
+          "url": "https://www.zhihu.com/question/285315766/answer/1950589915378189999?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "拒绝时说清是这件事做不到，不是不喜欢对方",
+          "why": "你怕让导师和队友失望，可以只拒事、不拒人"
+        }
+      ],
+      "step": {
+        "text": "打开备忘录，写下下次被塞杂活要回的一句：这周主线已排满，这件我做不了。对着读两遍。",
+        "firstMinute": "打开备忘录写下拒绝那句",
+        "fromIndex": 2,
+        "sourceAuthor": "宏桑",
+        "sourceTitle": "怎样婉转又礼貌的拒绝别人?",
+        "sourceUrl": "https://www.zhihu.com/question/285315766/answer/1950589915378189999?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      "prescriptionSource": "zhihu_preset_cache",
+      "roads": [
+        {
+          "label": "先顾手头正事再回"
+        },
+        {
+          "label": "立刻接住对方情绪"
+        }
+      ]
+    },
+    "preset_perfectionist": {
+      "dilemmaText": "脑子里的审美标准很高，每次做出一点雏形就觉得太简陋拿不出手，在细节和架构上反复重做，结果一直没有真正上线验证。",
+      "diagnosis": {
+        "overused": {
+          "id": "appreciation_of_beauty",
+          "ipipKey": "Appreciation of Beauty／欣赏美与卓越",
+          "zhName": "欣赏美与卓越",
+          "enName": "Appreciation of Beauty & Excellence",
+          "virtueZh": "超越",
+          "optimalTag": "高审美力、追求质感",
+          "overuseTitle": "完美主义卡壳（像素级洁癖拖死进度）",
+          "overuseSymptom": "品味远远跑在时间前面——主流程还没通，先在字体间距、配色圆角或第一句话的措辞上死磕三小时，最后差点交不出卷。",
+          "stateMood": "perfectionist"
+        },
+        "coOverused": {
+          "id": "originality",
+          "zhName": "创造力",
+          "enName": "Creativity",
+          "overuseTitle": "造轮子执念（嫌弃平庸症）"
+        },
+        "suppressed": {
+          "id": "valor",
+          "zhName": "勇敢",
+          "enName": "Bravery",
+          "virtueZh": "勇气",
+          "optimalTag": "直面冲突、果敢破局",
+          "underuseTitle": "回避退缩",
+          "microAction": "在按下发送/冲锋前强制深呼吸 90 秒，只问自己一句：“我真正想拿到什么结果，而不是争哪口气？”"
+        },
+        "topFive": [
+          {
+            "id": "appreciation_of_beauty",
+            "zhName": "欣赏美与卓越",
+            "enName": "Appreciation of Beauty & Excellence",
+            "virtueZh": "超越",
+            "color": "#f59e0b",
+            "intensity": 96,
+            "zone": "overuse"
+          },
+          {
+            "id": "originality",
+            "zhName": "创造力",
+            "enName": "Creativity",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 87,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "self_regulation",
+            "zhName": "自我调节",
+            "enName": "Self-Regulation",
+            "virtueZh": "节制",
+            "color": "#10b981",
+            "intensity": 52,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "curiosity",
+            "zhName": "好奇心",
+            "enName": "Curiosity",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 40,
+            "zone": "optimal"
+          },
+          {
+            "id": "perseverance",
+            "zhName": "毅力",
+            "enName": "Perseverance",
+            "virtueZh": "勇气",
+            "color": "#ef4444",
+            "intensity": 34,
+            "zone": "optimal"
+          }
+        ],
+        "headline": "「太简陋拿不出手」没说出口的是，你在躲真正上线后的那一次评判。",
+        "mechanism": "【欣赏美与卓越】平时帮你把粗糙处看清，做出来的东西才有质感。此刻它把【勇敢】压住了，雏形还没出门就被自己判死，验证永远排在重做后面。",
+        "counterIntuitiveRx": "启用“丑陋草稿特赦令”：规定在核心闭环 100% 跑通前，严禁调任何视觉样式和措辞润色！",
+        "manualCard": {
+          "archetypeTitle": "欣赏美与卓越满格 · 创造力驱动型",
+          "factoryAdvantage": "高审美力、追求质感 × 破框重构、巧思妙解",
+          "overheatWarning": "当陷入「完美主义卡壳（像素级洁癖拖死进度）」时，会表现为沉默死磕或疯狂搜集信息，请勿催促讲大道理。",
+          "rebootButton": "帮我把目标砍到最小一步，用【勇敢】推我先交一个 60 分草稿。",
+          "bestPartnerHint": "最适合搭配高【勇敢】或【毅力】的行动派拍档互补。"
+        },
+        "zhihuSearchQueries": [
+          "脑子里的审美标准很高，每次做出一点雏形就觉得太简陋拿不出手，在细节和架构上反复重做，结果一直没有真正上线验证。",
+          "结果一直没有真正上线验证"
+        ],
+        "engineSource": "model_reading",
+        "quote": "太简陋拿不出手",
+        "evidence": "",
+        "sameKind": "雏形嫌丑不敢上线的人",
+        "crossroad": {
+          "roads": [
+            "把粗糙初稿发出去",
+            "关起门继续打磨"
+          ]
+        }
+      },
+      "prescriptions": [
+        {
+          "title": "哪些思维方式是你刻意训练过的?",
+          "authorName": "宫保辣子鸡",
+          "authorBadge": "",
+          "authorityLevel": "4",
+          "voteUpCount": 1337,
+          "excerpt": "我分享一个吧，不说让你执行力爆表，但起码做事效率更高，也不那么痛苦了。 那就是做任何东西前先反复提醒自己：不纠结，先完成，再完美。 简单说，做任何东西，无论是汇报PPT，策划方案什么的，千万别妄想刚开始做就追求完美，想要第一版就做出好东西，而是要抱着先随便瞎搞搞，搞成啥样是啥样的心态先做一个大概。 …",
+          "commentHighlight": "在项目上，先做个垃圾出来，反馈，优化，再反馈，再优化。。。就像你跟AI对话一样，别指望第一次就有完美答案。 在学习上，先囫囵吞枣学一遍，搭个框架，不求",
+          "url": "https://www.zhihu.com/question/23913984/answer/1953804071308891737?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "先随便做出一版大概，不追求第一版就完美",
+          "why": "你一觉得雏形简陋就重做细节和架构，他是先完成再谈完美"
+        },
+        {
+          "title": "昨天用Ai写公众号,5小时赚了800+,放弃完美主义,先完成再完美",
+          "authorName": "老黄聊Ai",
+          "authorBadge": "",
+          "authorityLevel": "4",
+          "voteUpCount": 53,
+          "excerpt": "昨天的成果： ・发布文章：5篇 ・总阅读：380000+ ・流量主收入：800元 ・写作时间：5小时 不到一天时间，写了5篇公众号文章，阅读量突破38万，变现800+。这在以前，可能需要我连续工作3天才能完成。 很多人看到这样的结果会说： \"你肯定是有什么特殊技巧。\" \"一定是你选题很厉害。\" \"应…",
+          "commentHighlight": "观点到位比完美表达更重要",
+          "url": "https://zhuanlan.zhihu.com/p/1904202640327434868?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "放弃完美主义，一天先发出五篇再看结果",
+          "why": "你一直没真正上线验证，他是先发出去才看到阅读和收入"
+        },
+        {
+          "title": "写作时总是陷入“自我怀疑”,觉得写出来的东西都是垃圾,这种心态该如何克服?",
+          "authorName": "粥不多",
+          "authorBadge": "法律职业资格证持证人",
+          "authorityLevel": "4",
+          "voteUpCount": 76,
+          "excerpt": "如果不能成功调整好心态，接受自己的作品，继续坚持写下去的话，就会一次次慢慢从自我怀疑，变成自我确定无能为力，认为自己不是写作的料，陷入心理学上所称的“习得性无助”，此时即使有好的写作机会，自己也无法把握，慢慢和写作无缘。 题主的这种情况很正常，背后的原因，主要源于对自己的不当预期和对写作有错误认知。…",
+          "commentHighlight": "坚持很重要",
+          "url": "https://www.zhihu.com/question/2019685455273140915/answer/2103213929954654038?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "接受自己写出来的东西，继续写下去",
+          "why": "你觉得雏形拿不出手，和他觉得写出来都是垃圾是同一关"
+        }
+      ],
+      "step": {
+        "text": "把现有雏形按现在的样子发到一个你能打开的链接上，今晚不改任何细节和架构。",
+        "firstMinute": "打开现有雏形，停手不再改",
+        "fromIndex": 1,
+        "sourceAuthor": "老黄聊Ai",
+        "sourceTitle": "昨天用Ai写公众号,5小时赚了800+,放弃完美主义,先完成再完美",
+        "sourceUrl": "https://zhuanlan.zhihu.com/p/1904202640327434868?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      "prescriptionSource": "zhihu_preset_cache",
+      "roads": [
+        {
+          "label": "把粗糙初稿发出去"
+        },
+        {
+          "label": "关起门继续打磨"
+        }
+      ]
+    },
+    "partner_builder": {
+      "dilemmaText": "点子一来就通宵猛干开三个新坑，前三天热情拉满，一到修琐碎 Bug 和写文档阶段就瞬间没电想弃坑。",
+      "diagnosis": {
+        "overused": {
+          "id": "zest",
+          "ipipKey": "Zest/Enthusiasm/Vitality／热情／活力",
+          "zhName": "热情",
+          "enName": "Zest",
+          "virtueZh": "勇气",
+          "optimalTag": "能量饱满、点燃全场",
+          "overuseTitle": "多线亢奋透支（高开低走）",
+          "overuseSymptom": "刚起头时热血沸腾一口气立十个 Flag，把精力瞬间烧光，三天后直接陷入断崖式电尽关机。",
+          "stateMood": "exhausted"
+        },
+        "coOverused": {
+          "id": "originality",
+          "zhName": "创造力",
+          "enName": "Creativity",
+          "overuseTitle": "造轮子执念（嫌弃平庸症）"
+        },
+        "suppressed": {
+          "id": "perseverance",
+          "zhName": "毅力",
+          "enName": "Perseverance",
+          "virtueZh": "勇气",
+          "optimalTag": "咬定目标、使命必达",
+          "underuseTitle": "半途而废",
+          "microAction": "在纸上写下“如果今天是我接手这事的第一天，哪块包袱我会当场砍掉？”——立刻删掉那块最拖后腿的分支。"
+        },
+        "topFive": [
+          {
+            "id": "zest",
+            "zhName": "热情",
+            "enName": "Zest",
+            "virtueZh": "勇气",
+            "color": "#ef4444",
+            "intensity": 96,
+            "zone": "overuse"
+          },
+          {
+            "id": "originality",
+            "zhName": "创造力",
+            "enName": "Creativity",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 87,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "curiosity",
+            "zhName": "好奇心",
+            "enName": "Curiosity",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 52,
+            "zone": "co_overuse"
+          },
+          {
+            "id": "love_of_learning",
+            "zhName": "好学",
+            "enName": "Love of Learning",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 50,
+            "zone": "optimal"
+          },
+          {
+            "id": "judgment",
+            "zhName": "判断力",
+            "enName": "Judgment",
+            "virtueZh": "智慧与知识",
+            "color": "#3b82f6",
+            "intensity": 50,
+            "zone": "optimal"
+          }
+        ],
+        "headline": "「瞬间没电想弃坑」新鲜感一退，剩下的收尾在你这儿就不算活了。",
+        "mechanism": "【热情】平时让你一有点子就能通宵开干，把事情从零拉起来。此刻它烧得太猛，把【毅力】压下去，一进到修Bug和写文档就只想撤。",
+        "counterIntuitiveRx": "今天只允许推进 1 件最小主线，并在体力还剩 30% 时强制停笔休息，给明天留出点火燃料。",
+        "manualCard": {
+          "archetypeTitle": "热情满格 · 创造力驱动型",
+          "factoryAdvantage": "能量饱满、点燃全场 × 破框重构、巧思妙解",
+          "overheatWarning": "当陷入「多线亢奋透支（高开低走）」时，会表现为沉默死磕或疯狂搜集信息，请勿催促讲大道理。",
+          "rebootButton": "帮我把目标砍到最小一步，用【毅力】推我先交一个 60 分草稿。",
+          "bestPartnerHint": "最适合搭配【毅力】与行动快的行动派拍档互补。"
+        },
+        "zhihuSearchQueries": [
+          "点子一来就通宵猛干开三个新坑，前三天热情拉满，一到修琐碎 Bug 和写文档阶段就瞬间没电想弃坑。",
+          "一到修琐碎 Bug 和写文档阶段就瞬间没电想弃坑"
+        ],
+        "engineSource": "model_reading",
+        "quote": "瞬间没电想弃坑",
+        "evidence": "",
+        "sameKind": "热三天就想弃坑的人",
+        "crossroad": {
+          "roads": [
+            "先跑通最小版本",
+            "把方案想全再动"
+          ]
+        }
+      },
+      "prescriptions": [
+        {
+          "title": "如何改掉自己做事虎头蛇尾、半途而废的毛病?",
+          "authorName": "得意",
+          "authorBadge": "执业药师资格证持证人",
+          "authorityLevel": "4",
+          "voteUpCount": 69,
+          "excerpt": "“半途而废”“虎头蛇尾”这些形容太贴切，笔者以前也是这样的一个状态。后来的思考觉察发现大概与三方面有关： 自己是否真的喜欢并愿意做某事， 自己了解了做事过程的发展轨迹吗， 自己还沉浸于这种状态的批判中吗。 翻看日记里那些戛然而止的计划，自己常自责：“为什么我总是三分钟热度？” 别急着否定自己。 半途…",
+          "commentHighlight": "应对办法很好",
+          "url": "https://www.zhihu.com/question/28477630/answer/1985311894106572757?utm_medium=openapi_platform&utm_source=b38f6831b176",
+          "fromFavorites": false,
+          "favTime": 0,
+          "move": "翻看那些戛然而止的计划，不再急着骂自己三分钟热度",
+          "why": "你一到修Bug和写文档就没电想弃坑，他也是计划写到一半就停，先别否定自己"
+        }
+      ],
+      "step": {
+        "text": "打开备忘录，把正在开的三个坑各写一句：卡在修哪个Bug或哪段文档，写完就停，今晚不新开坑。",
+        "firstMinute": "写下三个坑和各自卡点",
+        "fromIndex": 0,
+        "sourceAuthor": "得意",
+        "sourceTitle": "如何改掉自己做事虎头蛇尾、半途而废的毛病?",
+        "sourceUrl": "https://www.zhihu.com/question/28477630/answer/1985311894106572757?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      },
+      "prescriptionSource": "zhihu_preset_cache",
+      "roads": [
+        {
+          "label": "先跑通最小版本"
+        },
+        {
+          "label": "把方案想全再动"
+        }
+      ]
+    }
+  }
+}

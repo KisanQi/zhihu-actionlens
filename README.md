@@ -1,35 +1,56 @@
-# 知势 ActionLens · 内耗病灶切片仪 & 双人优势合盘
+# 知势 ActionLens · 你站的这个路口，有人走过
 
-> **知乎黑客松 S3・湾区共创季参赛作品原型**（同时作为独立 VIA 性格优势网站的可复用核心诊断模块构建）  
-> **完整项目与赛事交接主档**：请查阅上级目录 `../知乎黑客松S3_项目交接.md`
+知乎黑客松 S3 · 湾区共创季参赛作品（知己小队）。说出你正在犹豫的选择，看知乎上亲身走过每条路的人后来怎样（原话 + 过了多久 + 后不后悔），再拿走一个今晚 15 分钟就能试、随时可以反悔的一小步，由刘看山陪跑完成后冲印回执。
 
-## 一、核心设计架构（前后端零外部依赖，一鱼两吃解耦）
+赛事与项目的完整交接见上级目录 `../知乎黑客松S3_项目交接.md`。
 
-- **`public/`（暗房光学镜头多幕式前端）**
-  - `field.js` + `index.html` + `lens.css` + `lens.js`：24 束 VIA 性格优势微光光学透镜入口（`0·Portal`）→ 双路径对焦与直觉校准（`1·Path/Moment/Voice/Calib/Sign`）→ 暗房快门显影（`2·Develop`）→ 七章交互读片室（`00 曝光` / `01 成因` / `02 补光滑块解锁 15:00 倒计时` / `03 光谱` / `04 知乎过来人` / `05 3D 视差个人使用说明书 + 1080p PNG 冲印` / `06 双人优势合盘`）。
+## 它怎么工作
 
-- **`src/core/via/`（100% 纯净可商用核心层）**
-  - `taxonomy.js`：24 项 VIA 性格优势 × 6 大美德完整字典，`ipipKey` 与本地 `IPIP-VIA 213题（2_计分键.csv）` 逐字对齐。
-  - `diagnosisEngine.js`：同时支持黑客松「行为足迹 + 15 秒微情境切片」输入与赛后独立站「213 题标准量表均分 `rawScaleScores`」直连输入，内置单人过载冲突切片 + 双人互补摩擦合盘。
-- **`src/adapters/zhihu/`（知乎 S3 专属生态适配层）**
-  - `zhihuClient.js`：对接知乎开放平台 `zhihu_search`（权威等级/认证标加权）及黑客松 OAuth（已内置处理 `?authorization_code=` 回调参数偏差、`int64 uid` 无损字符串提取、`code: 20000` 状态码等 5 大实测避坑点）。
-  - `curatedPrescriptions.js`：遵循 11.24 宣讲会官方指引，提供 3 组 **0 Token 秒开预设案例**、3 组 **免密模拟知乎足迹画像** 及 **4 秒超时无缝离线兜底真实问答库**。
-- **`src/themes/skinConfig.js`（一行切换皮肤隔离层）**
-  - `APP_THEME=kanshan`：启用刘看山官方 6 枚透明动图状态镜像（仅限赛期非商用）。
-  - `APP_THEME=commercial`：赛后一键剥离全部刘看山与知乎竞赛标识，直接嵌入独立商业站。
+1. **高频精校路口库（`< 50ms` 秒开）**：离线深筛并经代码级原文逐字子串校验 + 人工复核的 **12 个高频人生路口**（共 97 位真实亲历者，按路分栏对照，支持「只看 后悔」反幸存者偏差筛选）。
+2. **自由打字混合引擎**：提交一句话后，先匹配最近的高频路口并原样引用用户短语点破核心顾虑；遇到未收录的长尾抉择时，`runReading`（拆解双路与核心掂量）与 `runVoices`（携带原话检索 `zhihu_search`、挑同类亲历者并提炼 15 分钟可反悔小步）并行起跑。
+3. **15 分钟陪跑与暗房回执**：小步署名致谢原答主，刘看山五态伴随计时，做完冲印 **1080p 高清 PNG 回执卡** 或一键复制为知乎想法。内置双层心理危机安全熔断（直转 `12356` 热线）。
 
-## 二、快速启动与验证
+## 目录
 
-```bash
-# 零第三方 npm 依赖，无需漫长安装，直接启动：
-npm start
-# 浏览器打开 http://localhost:3210
-
-# 运行端到端自动化自检：
-npm run smoke
+```text
+src/
+  server.js                 HTTP 服务与接口（零 npm 依赖）
+  pipeline.js               主链路：读原话 ‖ 找过来人 → 汇合
+  core/via/
+    taxonomy.js             24 项优势字典
+    insightEngine.js        两段提示词与结果校验、原话检索词、危机识别
+    diagnosisEngine.js      规则引擎（备用）与双人合盘
+  adapters/
+    llm/llmClient.js        OpenAI 兼容调用、每日预算、结果缓存
+    zhihu/zhihuClient.js    知乎检索（限速排队）、OAuth、足迹读取
+    zhihu/presets.js        三个演示瞬间与示例足迹
+  themes/skinConfig.js      皮肤与刘看山陪跑素材
+public/                     暗房界面：入口 → 对焦 → 显影 → 读片（显影/过来人/这一步/回执）
+data/
+  preset_cache.json         演示瞬间的真实运行结果（随包发布）
+  voices_pool.json          按优势预取的真实知乎回答（检索不可用时使用）
+  runtime_store.json        运行时数据（不入库）
+scripts/
+  build_presets.js          生成上面两个随包数据
+  eval_sentences.js         20 句真话验收
+  smoke_test.js             离线冒烟测试
+  set_env.js                写本地 .env（不回显）
 ```
 
-## 三、部署说明（天然适配知乎 AI Works / CloudBase）
+## 运行
 
-- 纯 Node.js 原生服务 + 轻量 JSON 文件存储（`data/runtime_store.json`），无复杂数据库依赖，可直接按知乎 AI Works 规范打包 ZIP 一键推上线。
-- 内置 **防刷爆账单保护锁**：预设案例 0 Token 消耗；自定义输入按单 IP 每日限额（默认 8 次/天）+ 字数截断（180 字）+ MD5 结果缓存保护，超额自动平滑回退确定性 VIA 推理引擎，永不报错或超时转圈。
+```bash
+npm start                 # http://localhost:3210
+npm run smoke             # 离线冒烟测试（9 组端到端断言，不花钱、不联网）
+npm run preflight         # 部署上线前配置、密钥脱敏与随包数据完整性排雷（加 --prod 按公网标准严查）
+npm run eval              # 20 句真话走完整链路，看实际质量和耗时
+npm run build:presets     # 重新生成 preset_cache.json 与 voices_pool.json
+```
+
+配置见 `.env.example`。密钥只放在本地 `.env` 或部署平台的环境变量里。
+
+## 已知限制
+
+- 知乎检索接口每个密钥约每秒 2 次请求，代码里做了全局排队和重试。
+- 推理型大模型单次调用可能要 15–30 秒；两条线并行后，第一屏取决于“读原话”那一次，过来人随后到。三个演示瞬间走预先缓存，秒开。
+- 真实知乎授权要等 12 月 5 日赛事开放凭证；本机可设 `ZHIHU_DEV_SELF_FOOTPRINT=1` 用开发者本人账号调试足迹，线上不要开。
