@@ -163,7 +163,7 @@
     if (mode !== 'develop') this.develop = null;
     if (mode !== 'report') this.scroll = 0;
     if (mode === 'portal') { this.userRoads = null; this.pinned = -1; }
-    if (mode !== 'portal' && !this.walk.trial) { this.walk.holding = false; this.walk.target = 0; this.walk.msg = 0; this.walk.quiet = true; }
+    if (mode !== 'portal' && !this.walk.trial && !this.walk.auto) { this.walk.holding = false; this.walk.target = 0; this.walk.msg = 0; this.walk.quiet = true; }
     if (mode !== 'develop') { this.queue.length = 0; }
   };
 
@@ -227,6 +227,12 @@
     wk.road = clamp(road >= 0 ? road : 0, 0, this.n - 1);
     wk.target = 11 + 11 * clamp(progress, 0, 1);
   };
+  // Clicked a road on the portal: walk down it while the answer develops, as far as a long hold would.
+  LightField.prototype.walkRoad = function (road) {
+    var wk = this.walk;
+    wk.auto = true; wk.out = true; wk.holding = false;
+    wk.road = clamp(road >= 0 ? road : 0, 0, this.n - 1);
+  };
   LightField.prototype.endTrial = function () {
     var wk = this.walk;
     if (!wk.trial) return;
@@ -263,6 +269,7 @@
   };
 
   LightField.prototype.frame = function (now) {
+    if (document.body.classList.contains('is-minimal')) return;   // minimal mode: the night road is switched off
     var dt = this.last ? Math.min((now - this.last) / 1000, 0.05) : 0.016;
     this.last = now;
     this.t += dt;
@@ -309,7 +316,12 @@
     for (i = 0; i < 3; i++) this.hl[i] = lerp(this.hl[i], lit < 0 ? 0.72 : i === lit ? 1 : 0.34, k * 1.6);
 
     // Walking out, and being carried back.
-    if (wk.holding) { wk.held += dt; wk.target = Math.min(96, wk.target + (5 + Math.min(11, wk.held * 7)) * dt); }
+    if (wk.auto) {
+      if (this.mode === 'develop') { wk.out = true; wk.target = 12 + ease(this.devP) * 68; }
+      else { wk.auto = false; wk.target = 0; wk.quiet = true; }
+    }
+    if (wk.auto) { /* driven above */ }
+    else if (wk.holding) { wk.held += dt; wk.target = Math.min(96, wk.target + (5 + Math.min(11, wk.held * 7)) * dt); }
     else if (!wk.trial) { wk.idle -= dt; if (wk.idle <= 0) wk.target = 0; }
     var before = wk.d;
     wk.d = lerp(wk.d, wk.target, k * (wk.target < wk.d ? 2.4 : wk.trial ? 0.5 : 2));
@@ -599,9 +611,9 @@
     if (away !== this.away) { this.away = away; document.body.classList.toggle('is-away', away); }
     if (this.hud) {
       var text = '', z = this.cam.z;
-      if (wk.out && wk.d > 1.2) {
+      if (wk.out && wk.d > 1.2 && (this.mode === 'portal' || wk.trial || wk.auto)) {
         var stage = wk.trial ? '试走中' : z < 0 ? '走向路口' : z < 14 ? '刚迈出去' : z < 30 ? '半年后' : z < 52 ? '一年后' : z < 86 ? '三年后' : '十年后';
-        text = stage + '|' + (wk.trial ? '「' + (this.roads[wk.road] || '') + '」这条路，先走到第一道门' : wk.holding ? '「' + (this.roads[wk.road] || '') + '」· 松手就回来' : '正在送你回路口');
+        text = stage + '|' + (wk.trial ? '「' + (this.roads[wk.road] || '') + '」这条路，先走到第一道门' : wk.auto ? '「' + (this.roads[wk.road] || '') + '」· 去看走过的人' : wk.holding ? '「' + (this.roads[wk.road] || '') + '」· 松手就回来' : '正在送你回路口');
       } else if (wk.msg > 0) {
         text = '回来了|可以反悔。这就是「一小步」的意思';
       }

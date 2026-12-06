@@ -1,8 +1,17 @@
 node_modules/
 .env
+.env.*
+!.env.example
 data/runtime_store.json
 *.log
 .DS_Store
 data/eval_cache.json
 data/eval_last.json
 data/probe_outcomes*.json
+data/_crossroads_fulltext.json*
+data/_crossroads_work/
+data/_open_topics_work/
+data/_locale_work/
+tasks/
+tmp/
+concept/

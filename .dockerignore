@@ -17,6 +17,11 @@ _tmp
 data/runtime_store.json
 data/eval_*.json
 data/probe_outcomes*.json
+data/_crossroads_fulltext.json*
+data/_crossroads_work/
+data/_open_topics_work/
+data/_locale_work/
+tasks/
 
 # 日志与说明文档
 *.log

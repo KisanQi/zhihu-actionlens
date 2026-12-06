@@ -62,7 +62,7 @@ function select(hits) {
       for (const attitude of attitudes) pick(road, item => item.regret === attitude);
     }
   }
-  for (let turn = 0; turn < 5; turn++) for (const road of [0,1]) if (lanes[road].length < 5) pick(road, () => true);
+  for (let turn = 0; turn < 30; turn++) for (const road of [0,1]) if (lanes[road].length < 30) pick(road, () => true);
   return lanes.flatMap(lane => lane.sort((left,right) => sorted.indexOf(left) - sorted.indexOf(right)));
 }
 
@@ -107,7 +107,7 @@ async function build(fork, llm, previous, targetRoad) {
       if (!found.live) buildStats.skipped.push(`检索失败：${query}`);
       for (const raw of found.items) {
         const key = raw.Url?.split(/[?#]/)[0].replace(/\/$/,'');
-        const body = limitText(clean(raw.ContentText),1200);
+        const body = clean(raw.ContentText);
         if (!/^https?:\/\/(?:[\w-]+\.)?zhihu\.com\//i.test(key) || isExcluded(key) || oldKeys.has(key) || !body || !raw.Title || byUrl.has(key)) continue;
         byUrl.set(key,{i:byUrl.size, body, title:cleanTitle(raw.Title), url:raw.Url, authorName:(raw.AuthorName || '').trim(), authorKey:raw.AuthorSignature || raw.AuthorName || '', authorBadge:raw.AuthorBadgeText || '', voteUpCount:raw.VoteUpCount ?? null});
       }
@@ -192,11 +192,18 @@ async function main(){
   const llm=createLLM({clientIp:'offline-library',cache:{},rateLimits:{},bypassBudget:true});
   const rows=fs.existsSync(libraryFile)?JSON.parse(fs.readFileSync(libraryFile,'utf8')):[];
   const id=process.argv[2];
+  if(id==='--expand' || (rows.length && (!id || rows.some(row=>row.id===id))))return require('./crossroads_expand').run(id==='--expand'?process.argv[3]:id);
   const save=()=>{atomic(libraryFile,JSON.stringify(rows,null,2)+'\n');atomic(reportFile,report(rows));};
   const update=async(fork,road)=>{
     const index=rows.findIndex(row=>row.id===fork.id);
     if(index<0 || !llm)throw Error('需要原路口及模型配置');
     const result=await build(fork,llm,rows[index],road);
+    if(['dubo','jieqian'].includes(fork.id)) {
+      const step=rows[index].step;
+      const fromIndex=result.travelers.findIndex(item=>item.url===step.sourceUrl);
+      if(fromIndex<0)throw Error('人工小步的来源将丢失，未覆盖原路口：'+fork.id);
+      result.step={...step,fromIndex};result.buildStats.stepBasis=rows[index].buildStats.stepBasis;
+    }
     rows[index]=result;save();console.log(fork.id,result.roads.map((_,lane)=>result.travelers.filter(item=>item.road===lane).length),result.buildStats.skipped);
   };
   if(id==='--prune'){

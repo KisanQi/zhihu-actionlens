@@ -55,7 +55,7 @@ function normalizeSearchItem(item, query) {
     authorityLevel: String(item.AuthorityLevel || ''),
     voteUpCount: Number(item.VoteUpCount || 0),
     excerpt: text.length > 150 ? `${text.slice(0, 150)}…` : text,
-    excerptLong: text.slice(0, 260),
+    excerptLong: text.slice(0, 900),
     commentHighlight:
       Array.isArray(item.CommentInfoList) && item.CommentInfoList[0]?.Content
         ? stripHtmlTags(item.CommentInfoList[0].Content).slice(0, 75)
@@ -68,7 +68,7 @@ function normalizeSearchItem(item, query) {
 // Zhihu search allows roughly two requests a second per Access Secret and
 // answers `Code 30001 rate limit exceeded` beyond that. All searches share
 // one slot clock so concurrent users queue instead of failing.
-const SEARCH_MIN_GAP_MS = 560;
+const SEARCH_MIN_GAP_MS = 640;
 let nextSearchSlot = 0;
 async function takeSearchSlot() {
   const now = Date.now();
@@ -84,7 +84,7 @@ function searchOnce(query, cacheStore) {
   const accessSecret = (process.env.ZHIHU_ACCESS_SECRET || '').trim();
   const q = String(query || '').trim();
   if (!q || !accessSecret) return Promise.resolve({ items: [], live: false });
-  const cacheKey = `zhsearch2:${crypto.createHash('md5').update(q).digest('hex')}`;
+  const cacheKey = `zhsearch3:${crypto.createHash('md5').update(q).digest('hex')}`;
   const hit = cacheStore[cacheKey];
   if (hit && Date.now() - hit.ts < 6 * 3600 * 1000) return Promise.resolve({ items: hit.items, live: true });
   if (searchesInFlight.has(cacheKey)) return searchesInFlight.get(cacheKey);
@@ -101,22 +101,40 @@ async function fetchSearch(q, cacheKey, accessSecret, cacheStore) {
   return { items, live: true };
 }
 
-async function searchRawItems(q, accessSecret = (process.env.ZHIHU_ACCESS_SECRET || '').trim()) {
+async function searchRawItems(q, accessSecret = (process.env.ZHIHU_ACCESS_SECRET || '').trim(), opts = {}) {
   if (!q || !accessSecret) return { items: [], live: false };
   const url = new URL(`${ZHIHU_DEV_BASE}/api/v1/content/zhihu_search`);
   url.searchParams.set('Query', q);
-  url.searchParams.set('Count', '10');
+  url.searchParams.set('Count', String(opts.count || 10));
 
   for (let attempt = 0; attempt < 4; attempt += 1) {
     await takeSearchSlot();
     try {
-      const resp = await fetchWithTimeout(url.toString(), { method: 'GET', headers: getZhihuHeaders(accessSecret) }, 6500);
-      const body = await resp.json();
+      const resp = await fetchWithTimeout(
+        url.toString(),
+        { method: 'GET', headers: getZhihuHeaders(accessSecret) },
+        opts.timeoutMs || 6500
+      );
+      const body = await resp.json().catch(() => null);
       if (body && body.Code === 0 && body.Data && Array.isArray(body.Data.Items)) {
         return { items: body.Data.Items, live: true };
       }
-      if (!body || body.Code !== 30001) break; // only the rate limit is worth retrying
-    } catch (_err) {
+      if (body && body.Code === 30001) {
+        continue; // QPS rate limit: wait next slot and retry, do not treat as daily quota exhaustion
+      }
+      const errCode = body ? body.Code : resp.status;
+      const errMsg = body ? (body.Message || body.msg || '') : resp.statusText;
+      if (
+        opts.throwOnQuota &&
+        (/quota|limit|余额|配额|次数/i.test(String(errMsg)) || resp.status === 429 || errCode === 30002 || errCode === 10003)
+      ) {
+        const quotaErr = new Error(`Zhihu quota/limit error: code=${errCode} msg=${errMsg}`);
+        quotaErr.isQuota = true;
+        throw quotaErr;
+      }
+      break;
+    } catch (err) {
+      if (err && err.isQuota) throw err;
       break; // network trouble surfaces as an empty, non-live result
     }
   }
@@ -234,7 +252,7 @@ async function fetchAuthorizedBehaviorFootprint(oauthAccessToken, { allowSelf = 
   const [favs, fols, cols] = await Promise.all([
     get('favlists?Limit=10'),
     get('followees?Limit=12'),
-    get('collections?Limit=20'),
+    get('collections?Limit=50'),
   ]);
 
   const favlists = favs.map((i) => i.Title).filter(Boolean);
@@ -268,7 +286,8 @@ async function fetchAuthorizedBehaviorFootprint(oauthAccessToken, { allowSelf = 
     favlists: favlists.slice(0, 6),
     followees: followees.slice(0, 6),
     recentTopics: recentTopics.slice(0, 12),
-    collections: collections.slice(0, 12),
+    // All of them: what the list keeps coming back to needs more than a handful.
+    collections: collections.slice(0, 50),
   };
 }
 

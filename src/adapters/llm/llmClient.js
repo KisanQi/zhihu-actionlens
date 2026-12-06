@@ -45,7 +45,10 @@ function createLLM(ctx) {
   const { rateLimits, cache } = ctx;
 
   return async function callJson(messages, opts = {}) {
-    const hash = `llm:${crypto.createHash('md5').update(model + JSON.stringify(messages)).digest('hex')}`;
+    const callModel = (opts.model && String(opts.model).trim()) || model;
+    const callEffort =
+      opts.reasoningEffort !== undefined ? String(opts.reasoningEffort || '').trim() : effort;
+    const hash = `llm:${crypto.createHash('md5').update(callModel + JSON.stringify(messages)).digest('hex')}`;
     if (cache[hash] && cache[hash].json) return cache[hash].json;
 
     if (!ctx.bypassBudget) {
@@ -57,16 +60,17 @@ function createLLM(ctx) {
     }
 
     const body = {
-      model,
+      model: callModel,
       messages,
       max_tokens: opts.maxTokens || 1400,
       temperature: opts.temperature === undefined ? 0.6 : opts.temperature,
       stream: false,
     };
-    if (effort) body.reasoning_effort = effort;
+    if (callEffort) body.reasoning_effort = callEffort;
 
+    const callTimeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : timeoutMs;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(), callTimeoutMs);
     try {
       const resp = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',

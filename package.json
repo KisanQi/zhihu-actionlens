@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "test": "node --test",
     "smoke": "node scripts/smoke_test.js",
     "preflight": "node scripts/preflight_prod.js",
     "preflight:prod": "node scripts/preflight_prod.js --prod",

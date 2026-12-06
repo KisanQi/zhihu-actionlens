@@ -8,7 +8,7 @@
   <title>知势 ActionLens</title>
   <link rel="stylesheet" href="/lens.css" />
 </head>
-<body data-scene="portal">
+<body data-scene="voice" class="is-minimal">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
@@ -34,14 +34,13 @@
   <main id="stage">
 
     <!-- ── 0 · PORTAL ─────────────────────────────── -->
-    <section class="scene scene-portal" id="scene-portal" aria-labelledby="portalTitle">
+    <section class="scene scene-portal" id="scene-portal" aria-labelledby="portalTitle" hidden>
       <div class="portal-copy">
         <p class="portal-invite" id="portalInvite" hidden></p>
-        <p class="portal-kicker" data-rise><i aria-hidden="true"></i>知乎真实回答里的后来</p>
         <h1 class="portal-title" id="portalTitle" data-rise>
-          <span class="line">你站的这个路口，</span><span class="line"><em>有人</em>走过。</span>
+          <span class="line">你站的路口，</span><span class="line"><em>有人</em>走过。</span>
         </h1>
-        <p class="portal-sub" data-rise>说出你正在犹豫的选择。半分钟后，看看知乎上亲身走过这几条路的人后来怎样，再拿走一个今晚就能试、可以反悔的小步。</p>
+        <p class="portal-sub" data-rise>看看知乎上选过的人，后来怎样。</p>
         <div class="portal-go" data-rise>
           <button type="button" class="enter" id="enterBtn">
             <span class="enter-label">说出我的路口</span>
@@ -59,37 +58,55 @@
     </section>
 
     <!-- ── 1 · FOCUS: one sentence, or claim a moment ── -->
-    <section class="scene scene-flow" id="scene-voice" aria-labelledby="voiceTitle" hidden>
-      <div class="flow flow-wide">
-        <p class="kicker" data-rise><span class="mono">01</span>说出路口</p>
-        <h2 class="flow-title" id="voiceTitle" data-rise>你正在犹豫的一个选择是？</h2>
-        <div class="voice" data-rise>
-          <textarea id="voiceInput" maxlength="180" rows="2" aria-labelledby="voiceTitle"
-            placeholder="比如：面试过了两家，一家钱多一家喜欢，纠结两周了还没回复。"></textarea>
-          <div class="voice-rule" aria-hidden="true"><i id="voiceMeter"></i></div>
-          <div class="voice-meta">
-            <span id="voiceHint">一两句就够，把你在哪几条路之间犹豫说出来。</span>
-            <span class="mono" id="voiceCount">0 / 180</span>
+    <section class="scene scene-flow scene-home" id="scene-voice" aria-labelledby="voiceTitle">
+      <div class="home">
+        <p class="home-kicker" data-rise>看真实的后来，不听大道理。</p>
+        <h1 class="home-title" id="voiceTitle" data-rise>你在纠结什么？<br />看看走过的人，后来怎样。</h1>
+        <i class="home-rule" aria-hidden="true" data-rise></i>
+
+        <div class="home-row" data-rise>
+          <div class="home-card">
+            <div class="kanshan" id="kanshan" aria-hidden="true">
+              <p class="kanshan-say" id="kanshanSay">说说看，我陪你去知乎找走过的人</p>
+              <img id="kanshanImg" src="/assets/kanshan/wave.gif" alt="" width="132" height="132" />
+            </div>
+            <div class="voice">
+              <textarea id="voiceInput" maxlength="180" rows="3" aria-labelledby="voiceTitle"
+                placeholder="比如：我现在该去大城市工作，还是回家乡？"></textarea>
+              <div class="voice-rule" aria-hidden="true"><i id="voiceMeter"></i></div>
+            </div>
+            <div class="home-card-foot">
+              <span class="home-hint" id="voiceHint">也可以写上你的顾虑：收入、成长、离家远近、怕后悔……</span>
+              <span class="mono home-count" id="voiceCount">0 / 180</span>
+              <button type="button" class="develop-btn" id="developBtn" disabled>
+                <span class="develop-btn-dot" aria-hidden="true"></span>开始对照
+              </button>
+            </div>
           </div>
-        </div>
-        <div class="focus-actions" data-rise>
-          <button type="button" class="develop-btn" id="developBtn" disabled>
-            <span class="develop-btn-dot" aria-hidden="true"></span>找走过的人
-          </button>
-          <div class="borrow" id="borrow"></div>
+          <aside class="home-side">
+            <h2>你将看到</h2>
+            <ol>
+              <li><span>01</span>走过两条路的人，左右对照</li>
+              <li><span>02</span>他们自己写下的后来</li>
+              <li><span>03</span>今晚就能试的一小步</li>
+            </ol>
+            <div class="borrow" id="borrow"></div>
+          </aside>
         </div>
 
-        <div class="claim" data-rise>
-          <p class="claim-label"><span id="momentsLabel">不想打字？认领一个瞬间</span><i aria-hidden="true"></i></p>
+        <div class="home-chips" id="homeChips" data-rise></div>
+        <div class="claim" id="claim" hidden>
+          <p class="claim-label"><span>全部路口</span><i></i><em id="claimCount"></em></p>
           <div class="moments" id="moments"></div>
         </div>
-        <button type="button" class="back" data-back="portal" data-rise>← 回到入口</button>
+        <p class="home-foot" data-rise>知乎黑客松 S3 · 参赛原型</p>
       </div>
     </section>
 
     <!-- ── 2 · DEVELOP ─────────────────────────────── -->
     <section class="scene scene-develop" id="scene-develop" aria-live="polite" hidden>
       <div class="develop">
+        <div class="develop-drift" id="developDrift" aria-hidden="true"></div>
         <p class="develop-pct mono"><span id="developPct">00</span><small>%</small></p>
         <ol class="develop-log" id="developLog">
           <li>读你的原话</li>
@@ -100,6 +117,27 @@
           <p class="develop-find" id="developFind" hidden></p>
           <p class="develop-note">模型在逐字读你这句话，通常要二十秒左右。</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ── 2a · Not a choice yet: name the knot, ask before looking ── -->
+    <section class="scene scene-flow scene-ask" id="scene-ask" aria-labelledby="askHeadline" hidden>
+      <div class="ask">
+        <blockquote class="ask-said" id="askSaid" data-rise></blockquote>
+        <h1 class="ask-headline" id="askHeadline" data-rise></h1>
+        <p class="ask-mech" id="askMech" data-rise></p>
+        <form class="ask-card" id="askForm" data-rise>
+          <div class="ask-buddy" aria-hidden="true">
+            <p>先问清楚，我好去找情况像你的人</p>
+            <img src="/assets/kanshan/idle.gif" alt="" width="112" height="112" />
+          </div>
+          <div id="askQs"></div>
+          <div class="ask-foot">
+            <button type="button" class="ask-plain" data-back="portal">← 改一下原话</button>
+            <button type="button" class="ask-plain" id="askSkip">跳过，直接去找</button>
+            <button type="submit" class="develop-btn" id="askGo" disabled>按这个去找</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -132,7 +170,7 @@
           <ol class="fork" id="fork" aria-label="你面前的几条路"></ol>
           <p class="mechanism" id="mechanism"></p>
           <p class="evidence" id="evidence" hidden></p>
-          <a class="scroll-cue" href="#ch-voices"><span>看看走过这几条路的人</span><i aria-hidden="true"></i></a>
+          <a class="scroll-cue" href="#ch-voices"><span id="scrollCueText">看看走过这几条路的人</span><i aria-hidden="true"></i></a>
         </header>
 
         <!-- 02 · People who stood here before -->
@@ -143,8 +181,10 @@
             <span class="ch-meta mono" id="voicesSource"></span>
           </div>
           <p class="ch-lede" data-reveal id="voicesLede"></p>
+          <div class="cond" id="cond" hidden></div>
           <div class="trav-filter" id="travFilter" hidden></div>
           <div class="voices" id="voices" aria-live="polite"></div>
+          <div class="nearest" id="nearest" hidden></div>
         </section>
 
         <!-- 03 · One step tonight -->
@@ -215,6 +255,7 @@
           <div class="manual-stage" id="manualStage" hidden>
             <article class="manual" id="manual"></article>
           </div>
+          <div class="give-back" id="giveBack" hidden></div>
           <div class="manual-actions" id="manualActions" hidden>
             <button type="button" class="solid-btn" id="savePng">保存高清 PNG</button>
             <button type="button" class="ghost-btn" id="copyManual">复制成一条想法</button>
@@ -252,7 +293,7 @@
   <dialog class="sheet" id="authSheet" aria-labelledby="authTitle">
     <form method="dialog" class="sheet-close-form"><button class="sheet-close" aria-label="关闭">×</button></form>
     <h2 class="sheet-title" id="authTitle">连接知乎足迹</h2>
-    <p class="sheet-lede">授权后，你的收藏和关注会作为旁证一起参与判断；如果你早就收藏过对路的回答，它会被优先翻出来。授权令牌只留在服务器，网页里拿不到。</p>
+    <p class="sheet-lede">授权后会读你的收藏。收藏的标题和摘要会交给大模型归类，看你反复在操心哪一两样，在路口报告里帮你预先勾上；早就收藏过的相关回答也会翻出来。授权令牌只留在服务器，网页里拿不到。</p>
     <div id="authBody"></div>
   </dialog>
 

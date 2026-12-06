@@ -29,26 +29,32 @@ if (fs.existsSync(ENV_PATH)) {
   }
 }
 
-const { matchDualViaProfiles } = require('./core/via/diagnosisEngine');
+const { diagnoseViaSlice, matchDualViaProfiles } = require('./core/via/diagnosisEngine');
 const { getActiveTheme } = require('./themes/skinConfig');
-const { loadCrossroads, matchCrossroad, librarySlice } = require('./crossroads');
+const { loadCrossroads, triageDilemma, librarySlice } = require('./crossroads');
+const { loadOpenTopics, buildNearest, openTopicSlice } = require('./open_topics');
+const { createClarifyStore } = require('./triage');
+const { buildEcho } = require('./collection_echo');
+const { leaningForSession } = require('./leaning');
+const { sampleFavorites } = require('./sample_favorites');
 const { PRESET_SHOWCASES, MOCK_ZHIHU_PERSONAS, findPreset } = require('./adapters/zhihu/presets');
-const { createLLM, isLLMConfigured } = require('./adapters/llm/llmClient');
+const llmClient = require('./adapters/llm/llmClient');
 const { queriesFromWords } = require('./core/via/insightEngine');
 const { runReading, runVoices, finishVoices, isCrisis, getPresetSlice, SAFETY_BLOCK } = require('./pipeline');
-const {
-  searchZhihuCandidates,
-  isRealOAuthConfigured,
-  buildAuthorizeUrl,
-  exchangeCodeForToken,
-  fetchOAuthUserProfile,
-  fetchAuthorizedBehaviorFootprint,
-} = require('./adapters/zhihu/zhihuClient');
+const zhihuClient = require('./adapters/zhihu/zhihuClient');
+const { createLocaleService } = require('./locale_service');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const crossroads = loadCrossroads(process.env.CROSSROADS_FILE || path.join(DATA_DIR, 'crossroads.json'));
-const STORE_PATH = path.join(DATA_DIR, 'runtime_store.json');
+const openTopics = loadOpenTopics(process.env.OPEN_TOPICS_FILE || path.join(DATA_DIR, 'open_topics.json'));
+const localeService = createLocaleService({
+  localeCultureFile: process.env.LOCALE_CULTURE_FILE || path.join(DATA_DIR, 'locale_culture.json'),
+  localeProfilesFile: process.env.LOCALE_PROFILES_FILE || path.join(DATA_DIR, 'locale_profiles.json'),
+  localeShowcaseFile: process.env.LOCALE_SHOWCASE_FILE || path.join(DATA_DIR, 'locale_showcase.json'),
+  llmClient,
+});
+const STORE_PATH = process.env.RUNTIME_STORE_FILE || path.join(DATA_DIR, 'runtime_store.json');
 
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -94,6 +100,8 @@ function scheduleSaveStore() {
 const sessions = new Map();
 // Stage-2 work in flight, keyed by sliceId
 const pendingVoices = new Map();
+// Open-mode clarify prompts in memory (cap 500, FIFO eviction)
+const clarifyStore = createClarifyStore(500);
 
 const DEV_SELF_FOOTPRINT = process.env.ZHIHU_DEV_SELF_FOOTPRINT === '1';
 
@@ -145,10 +153,15 @@ function getSession(req) {
   return { sid, ...sess };
 }
 
+function sliceForSession(slice, sess) {
+  return { ...slice, echo: sess?.echoes.get(slice) || null };
+}
+
 function setSessionCookie(res, sessionData) {
   const sid = crypto.randomBytes(18).toString('hex');
   sessions.set(sid, {
     ...sessionData,
+    echoes: new WeakMap(),
     expiresAt: Date.now() + 2 * 3600 * 1000,
   });
   res.setHeader('Set-Cookie', `via_sid=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=7200`);
@@ -173,6 +186,8 @@ function toPublicUser(profile, footprint, authMode) {
     authMode,
   };
 }
+
+const SHOWCASE_MIN_PER_ROAD = 5;
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -231,7 +246,7 @@ const MIME_TYPES = {
 
 // Join the voices branch into a slice (with rules fallbacks for any gap).
 function applyVoices(slice, voices) {
-  const done = finishVoices(voices, slice.diagnosis);
+  const done = finishVoices(voices, slice.diagnosis, { mode: slice.mode || 'choice' });
   slice.prescriptions = done.prescriptions;
   slice.step = done.step;
   slice.prescriptionSource = done.prescriptionSource;
@@ -250,8 +265,8 @@ async function handleRequest(req, res) {
       ok: true,
       theme: getActiveTheme().id,
       zhihuApiConfigured: Boolean((process.env.ZHIHU_ACCESS_SECRET || '').trim()),
-      zhihuOAuthConfigured: isRealOAuthConfigured(),
-      llmConfigured: isLLMConfigured(),
+      zhihuOAuthConfigured: zhihuClient.isRealOAuthConfigured(),
+      llmConfigured: llmClient.isLLMConfigured(),
     });
   }
 
@@ -260,14 +275,16 @@ async function handleRequest(req, res) {
     const sess = getSession(req);
     return sendJson(res, 200, {
       theme: getActiveTheme(),
-      crossroads: crossroads.catalog,
+      // Home page examples: only crossroads where both roads have enough people.
+      // Thin ones stay in the library and still match what the user types.
+      crossroads: crossroads.catalog.filter((c) => c.counts.every((n) => n >= SHOWCASE_MIN_PER_ROAD)),
       presets: PRESET_SHOWCASES.map(({ id, badge, title, dilemmaText }) => ({ id, badge, title, dilemmaText })),
       mockPersonas: MOCK_ZHIHU_PERSONAS.map(({ id, fullname, headline, avatar_path, favlists, followees, defaultDilemma }) => ({
         id, fullname, headline, avatar_path, favlists, followees, defaultDilemma,
       })),
-      oauthRealReady: isRealOAuthConfigured(),
+      oauthRealReady: zhihuClient.isRealOAuthConfigured(),
       devSelfReady: DEV_SELF_FOOTPRINT && isLoopbackRequest(req),
-      llmReady: isLLMConfigured(),
+      llmReady: llmClient.isLLMConfigured(),
       maxInputChars: Number(process.env.MAX_INPUT_CHARS || 180),
       currentUser: sess ? sess.publicUser : null,
     });
@@ -275,25 +292,25 @@ async function handleRequest(req, res) {
 
   // 3. Zhihu OAuth login & callback
   if (req.method === 'GET' && pathname === '/api/auth/zhihu/login') {
-    if (!isRealOAuthConfigured()) {
+    if (!zhihuClient.isRealOAuthConfigured()) {
       res.writeHead(302, { Location: '/?oauth_notice=mock_available' });
       return res.end();
     }
-    res.writeHead(302, { Location: buildAuthorizeUrl() });
+    res.writeHead(302, { Location: zhihuClient.buildAuthorizeUrl() });
     return res.end();
   }
 
   if (req.method === 'GET' && pathname === '/api/auth/zhihu/callback') {
     // Live quirk: Zhihu sends `authorization_code`; accept `code` as well
     const authCode = parsedUrl.searchParams.get('authorization_code') || parsedUrl.searchParams.get('code');
-    if (!authCode || !isRealOAuthConfigured()) {
+    if (!authCode || !zhihuClient.isRealOAuthConfigured()) {
       res.writeHead(302, { Location: '/?oauth_error=missing_code' });
       return res.end();
     }
     try {
-      const { accessToken } = await exchangeCodeForToken(authCode);
-      const profile = await fetchOAuthUserProfile(accessToken);
-      const footprint = await fetchAuthorizedBehaviorFootprint(accessToken);
+      const { accessToken } = await zhihuClient.exchangeCodeForToken(authCode);
+      const profile = await zhihuClient.fetchOAuthUserProfile(accessToken);
+      const footprint = await zhihuClient.fetchAuthorizedBehaviorFootprint(accessToken);
       setSessionCookie(res, {
         oauthAccessToken: accessToken,
         footprint,
@@ -315,7 +332,8 @@ async function handleRequest(req, res) {
       favlists: persona.favlists,
       followees: persona.followees,
       recentTopics: persona.recentTopics,
-      collections: [],
+      // Real library answers standing in for a saved list; the UI calls this a sample.
+      collections: sampleFavorites(persona.id, crossroads.byId),
     };
     const publicUser = toPublicUser(persona, footprint, 'mock_persona');
     setSessionCookie(res, { oauthAccessToken: null, footprint, publicUser });
@@ -325,7 +343,7 @@ async function handleRequest(req, res) {
   // 4b. Local development only: the developer's own footprint via the Access Secret
   if (req.method === 'POST' && pathname === '/api/auth/dev-self') {
     if (!DEV_SELF_FOOTPRINT || !isLoopbackRequest(req)) return sendJson(res, 404, { ok: false, error: 'Not Found' });
-    const footprint = await fetchAuthorizedBehaviorFootprint(null, { allowSelf: true });
+    const footprint = await zhihuClient.fetchAuthorizedBehaviorFootprint(null, { allowSelf: true });
     const profile = {
       uid: 'dev_self',
       fullname: '我的知乎足迹',
@@ -335,6 +353,41 @@ async function handleRequest(req, res) {
     const publicUser = toPublicUser(profile, footprint, 'dev_self');
     setSessionCookie(res, { oauthAccessToken: null, footprint, publicUser });
     return sendJson(res, 200, { ok: true, currentUser: publicUser });
+  }
+
+  // What the saved items keep coming back to (seven fixed dimensions, evidence attached).
+  // Session-only: it never goes into the shared slice store.
+  if (req.method === 'POST' && pathname === '/api/leaning') {
+    const sess = getSession(req);
+    const llm = llmClient.createLLM({ clientIp: getClientIp(req), rateLimits: runtimeStore.rateLimits, cache: {} });
+    return sendJson(res, 200, { ok: true, leaning: await leaningForSession(sess, llm) });
+  }
+
+  // Outbound localization profile (`public/chuhai.html`)
+  if (req.method === 'GET' && pathname === '/api/locale/places') {
+    return sendJson(res, 200, localeService.getLocalePlaces());
+  }
+
+  if (req.method === 'POST' && pathname === '/api/locale') {
+    let body = {};
+    try {
+      body = await readJsonBody(req);
+    } catch (_err) {
+      return sendJson(res, 400, { error: 'invalid_json' });
+    }
+    try {
+      const out = await localeService.handleLocaleRequest(body, {
+        clientIp: getClientIp(req),
+        rateLimits: runtimeStore.rateLimits,
+      });
+      if (out.stats) {
+        res.setHeader('X-Locale-Stats', JSON.stringify(out.stats));
+      }
+      scheduleSaveStore();
+      return sendJson(res, out.status, out.payload);
+    } catch (_err) {
+      return sendJson(res, 502, { error: 'llm' });
+    }
   }
 
   if (req.method === 'POST' && pathname === '/api/auth/logout') {
@@ -348,7 +401,7 @@ async function handleRequest(req, res) {
     const body = await readJsonBody(req);
     const text = String(body.dilemmaText || '').trim().slice(0, Number(process.env.MAX_INPUT_CHARS || 180));
     if (text.length < 4 || isCrisis(text)) return sendJson(res, 200, { ok: true, count: 0, titles: [] });
-    const found = await searchZhihuCandidates(queriesFromWords(text), runtimeStore.cache, 20);
+    const found = await zhihuClient.searchZhihuCandidates(queriesFromWords(text), runtimeStore.cache, 20);
     return sendJson(res, 200, {
       ok: true,
       count: found.items.length,
@@ -370,11 +423,135 @@ async function handleRequest(req, res) {
       ? String(sess.publicUser.fullname || '').replace(/（模拟知乎足迹）$/, '')
       : '';
     const ownerName = explicitNick || sessionName || '匿名探索者';
+    const rawFp = useSession && sess && sess.footprint ? sess.footprint : null;
+    const footprint = hasFootprintData(rawFp) ? rawFp : null;
+    const behaviorTopics = preset ? preset.behaviorTopics : (footprint ? footprint.recentTopics : []);
+
+    // Second submission after `open` clarify prompt (`{clarifyId, answers}` or `{clarifyId, skip:true}`).
+    if (body.clarifyId !== undefined) {
+      const resolved = clarifyStore.resolveSubmission(String(body.clarifyId || ''), {
+        skip: Boolean(body.skip),
+        answers: body.answers,
+      });
+      if (!resolved) {
+        return sendJson(res, 404, { ok: false, error: '这次追问过期了，请重新提交原话' });
+      }
+      const {
+        record,
+        answerLabels,
+        focusOption,
+        intentOption,
+        selectedAspectIndex,
+        toLibraryCrossroadId,
+        topicId,
+        nearestId,
+      } = resolved;
+      const libRow = toLibraryCrossroadId ? crossroads.byId.get(toLibraryCrossroadId) : null;
+      if (libRow) {
+        const { echo, ...baseSlice } = await librarySlice(
+          libRow,
+          { sliceId, ownerName, createdAt: Date.now(), dilemmaText: record.dilemmaText },
+          { id: libRow.id, quote: record.quote, headline: record.headline, mechanism: record.mechanism },
+          footprint
+        );
+        const slice = { ...baseSlice, answers: answerLabels };
+        if (echo && sess) sess.echoes.set(slice, echo);
+        runtimeStore.slices[sliceId] = slice;
+        scheduleSaveStore();
+        return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, sess) });
+      }
+
+      const topicRow = topicId ? openTopics.byId.get(topicId) : null;
+      if (topicRow) {
+        const { echo, ...slice } = await openTopicSlice(
+          topicRow,
+          { sliceId, ownerName, createdAt: Date.now(), dilemmaText: record.dilemmaText },
+          { quote: record.quote, headline: record.headline, mechanism: record.mechanism },
+          { selectedAspectIndex, answers: answerLabels, footprint }
+        );
+        if (echo && sess) sess.echoes.set(slice, echo);
+        runtimeStore.slices[sliceId] = slice;
+        scheduleSaveStore();
+        return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, sess) });
+      }
+
+      const openNearest = buildNearest(nearestId, crossroads.byId);
+      const diagnosis = await diagnoseViaSlice({
+        dilemmaText: record.dilemmaText,
+        quickChoices: body.quickChoices || {},
+        behaviorTopics,
+      });
+      diagnosis.engineSource = 'model_reading';
+      diagnosis.quote = record.quote;
+      diagnosis.headline = record.headline;
+      diagnosis.mechanism = record.mechanism;
+      diagnosis.evidence = '';
+      diagnosis.sameKind = '';
+      diagnosis.crossroad = { roads: [] };
+
+      const wordQueries = queriesFromWords(record.dilemmaText);
+      const openQueries = [];
+      if (focusOption && focusOption.query) openQueries.push(focusOption.query);
+      for (const q of wordQueries) {
+        if (openQueries.length >= 2) break;
+        if (q && !openQueries.includes(q)) openQueries.push(q);
+      }
+      if (openQueries.length) diagnosis.zhihuSearchQueries = openQueries;
+
+      const llm = llmClient.createLLM({ clientIp: getClientIp(req), rateLimits: runtimeStore.rateLimits, cache: runtimeStore.cache });
+      const voicesJob = runVoices(
+        {
+          dilemmaText: record.dilemmaText,
+          queries: openQueries,
+          mode: 'open',
+          focus: focusOption ? focusOption.label : '',
+          intent: intentOption ? intentOption.label : '',
+        },
+        llm,
+        runtimeStore.cache
+      ).catch(() => null);
+
+      const slice = {
+        sliceId,
+        ownerName,
+        createdAt: Date.now(),
+        mode: 'open',
+        answers: answerLabels,
+        ...(openNearest ? { nearest: openNearest } : {}),
+        dilemmaText: record.dilemmaText,
+        diagnosis,
+        prescriptions: [],
+        step: null,
+        prescriptionSource: '',
+        voicesStatus: 'pending',
+        footprintUsed: Boolean(footprint),
+        receipt: null,
+      };
+      runtimeStore.slices[sliceId] = slice;
+      scheduleSaveStore();
+
+      const updateEcho = () => {
+        if (!footprint?.collections?.length || !sess) return;
+        const echo = buildEcho({ sentence: record.dilemmaText, roads: slice.diagnosis.crossroad.roads, queries: slice.diagnosis.zhihuSearchQueries }, footprint);
+        if (echo) sess.echoes.set(slice, echo);
+        else sess.echoes.delete(slice);
+      };
+      updateEcho();
+      pendingVoices.set(sliceId, voicesJob.then((voices) => {
+        const oldRoads = slice.diagnosis.crossroad.roads;
+        applyVoices(slice, voices);
+        if (oldRoads !== slice.diagnosis.crossroad.roads) updateEcho();
+        pendingVoices.delete(sliceId);
+        return slice;
+      }));
+
+      return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, sess) });
+    }
 
     // Presets ship pre-computed from the real pipeline: instant and free.
     const shipped = preset ? getPresetSlice(preset.id) : null;
     if (shipped) {
-      const slice = { ...shipped, sliceId, ownerName, createdAt: Date.now(), voicesStatus: 'ready', footprintUsed: false, receipt: null };
+      const slice = { ...shipped, sliceId, ownerName, createdAt: Date.now(), voicesStatus: 'ready', footprintUsed: false, echo: null, receipt: null };
       runtimeStore.slices[sliceId] = slice;
       scheduleSaveStore();
       return sendJson(res, 200, { ok: true, slice });
@@ -387,28 +564,48 @@ async function handleRequest(req, res) {
     if (dilemmaText.length < 4 && !rawScaleScores) {
       return sendJson(res, 400, { ok: false, error: '先写一句眼下卡住你的事' });
     }
-    const rawFp = useSession && sess && sess.footprint ? sess.footprint : null;
-    const footprint = hasFootprintData(rawFp) ? rawFp : null;
-    const behaviorTopics = preset ? preset.behaviorTopics : (footprint ? footprint.recentTopics : []);
     const safetySlice = { sliceId, ownerName, createdAt: Date.now(), dilemmaText, safety: SAFETY_BLOCK };
     if (isCrisis(dilemmaText)) {
       return sendJson(res, 200, { ok: true, slice: safetySlice });
     }
-    const llm = picked ? null : createLLM({ clientIp: getClientIp(req), rateLimits: runtimeStore.rateLimits, cache: runtimeStore.cache });
-    const reading = !picked && !preset && !rawScaleScores && dilemmaText ? await matchCrossroad(dilemmaText, crossroads.catalog, llm) : null;
+    const llm = picked ? null : llmClient.createLLM({ clientIp: getClientIp(req), rateLimits: runtimeStore.rateLimits, cache: runtimeStore.cache });
+    const triage = !picked && !preset && !rawScaleScores && dilemmaText && llm
+      ? await triageDilemma(dilemmaText, crossroads.catalog, llm, openTopics.catalog)
+      : null;
+    if (triage && triage.kind === 'risk') {
+      return sendJson(res, 200, { ok: true, slice: safetySlice });
+    }
+    if (triage && triage.kind === 'open') {
+      const { publicClarify } = clarifyStore.save({
+        dilemmaText,
+        quote: triage.quote,
+        headline: triage.headline,
+        mechanism: triage.mechanism,
+        questions: triage.questions,
+        topicId: triage.topicId || '',
+        nearestId: triage.nearestId || '',
+      });
+      return sendJson(res, 200, { ok: true, clarify: publicClarify });
+    }
+    const reading = triage && triage.kind === 'library' ? triage : null;
     if (picked || reading) {
       const row = picked || crossroads.byId.get(reading.id);
-      const slice = await librarySlice(row, {sliceId, ownerName, createdAt:Date.now(), dilemmaText:picked ? row.sentence : dilemmaText}, reading);
-      runtimeStore.slices[sliceId] = slice;
-      scheduleSaveStore();
-      return sendJson(res, 200, {ok:true,slice});
+      if (row) {
+        const { echo, ...slice } = await librarySlice(row, {sliceId, ownerName, createdAt:Date.now(), dilemmaText:picked ? row.sentence : dilemmaText}, reading, footprint);
+        if (echo && sess) sess.echoes.set(slice, echo);
+        runtimeStore.slices[sliceId] = slice;
+        scheduleSaveStore();
+        return sendJson(res, 200, {ok:true,slice:sliceForSession(slice, sess)});
+      }
     }
+
+    const liveNearest = triage && triage.nearestId ? buildNearest(triage.nearestId, crossroads.byId) : null;
 
     // Both branches start now. The reading answers this request; the voices
     // keep running and are collected by /api/voices.
     const voicesJob = dilemmaText
       ? runVoices(
-        { dilemmaText, footprint, queries: preset ? preset.voiceQueries : null, minVotes: preset ? 50 : 0 },
+        { dilemmaText, queries: preset ? preset.voiceQueries : null, minVotes: preset ? 50 : 0 },
         llm,
         runtimeStore.cache
       ).catch(() => null)
@@ -431,6 +628,7 @@ async function handleRequest(req, res) {
       sliceId,
       ownerName,
       createdAt: Date.now(),
+      ...(liveNearest ? { nearest: liveNearest } : {}),
       dilemmaText,
       diagnosis: read.diagnosis,
       prescriptions: [],
@@ -443,13 +641,22 @@ async function handleRequest(req, res) {
     runtimeStore.slices[sliceId] = slice;
     scheduleSaveStore();
 
+    const updateEcho = () => {
+      if (!footprint?.collections?.length || !sess) return;
+      const echo = buildEcho({ sentence:dilemmaText, roads:slice.diagnosis.crossroad.roads, queries:slice.diagnosis.zhihuSearchQueries }, footprint);
+      if (echo) sess.echoes.set(slice, echo);
+      else sess.echoes.delete(slice);
+    };
+    updateEcho();
     pendingVoices.set(sliceId, voicesJob.then((voices) => {
+      const oldRoads = slice.diagnosis.crossroad.roads;
       applyVoices(slice, voices);
+      if (oldRoads !== slice.diagnosis.crossroad.roads) updateEcho();
       pendingVoices.delete(sliceId);
       return slice;
     }));
 
-    return sendJson(res, 200, { ok: true, slice });
+    return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, sess) });
   }
 
   // 5b. Stage 2: wait for the real Zhihu voices and the 15-minute step
@@ -460,10 +667,14 @@ async function handleRequest(req, res) {
     if (pendingVoices.has(slice.sliceId)) await pendingVoices.get(slice.sliceId);
     if (slice.voicesStatus !== 'ready') {
       // Server restarted mid-flight: finish with the rules fallback rather than hang.
-      const voices = await runVoices({ dilemmaText: slice.dilemmaText }, null, runtimeStore.cache).catch(() => null);
+      const voices = await runVoices(
+        { dilemmaText: slice.dilemmaText, queries: slice.diagnosis.zhihuSearchQueries || null, mode: slice.mode || 'choice' },
+        null,
+        runtimeStore.cache
+      ).catch(() => null);
       applyVoices(slice, voices);
     }
-    return sendJson(res, 200, { ok: true, slice });
+    return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, getSession(req)) });
   }
 
   // 5c. Receipt: the user says they did the step
@@ -475,7 +686,7 @@ async function handleRequest(req, res) {
     if (nick) slice.ownerName = nick;
     slice.receipt = { doneAt: Date.now(), note: String(body.note || '').trim().slice(0, 60) };
     scheduleSaveStore();
-    return sendJson(res, 200, { ok: true, slice });
+    return sendJson(res, 200, { ok: true, slice: sliceForSession(slice, getSession(req)) });
   }
 
   // 6. Shared slice summary for a two-person invite (`?invite=<sliceId>`)
@@ -518,7 +729,7 @@ async function handleRequest(req, res) {
       inviterSlice.ownerName,
       partnerSlice.ownerName
     );
-    const shared = await searchZhihuCandidates([matchResult.sharedTopicQuery], runtimeStore.cache, 2);
+    const shared = await zhihuClient.searchZhihuCandidates([matchResult.sharedTopicQuery], runtimeStore.cache, 2);
 
     return sendJson(res, 200, {
       ok: true,
@@ -570,4 +781,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server };
+module.exports = { server, clarifyStore, openTopics, localeService };

@@ -10,10 +10,11 @@
 const fs = require('fs');
 const path = require('path');
 const { diagnoseViaSlice, extractRoads } = require('./core/via/diagnosisEngine');
-const { looksLikeCrisis, readDilemma, pickVoices, queriesFromWords } = require('./core/via/insightEngine');
-const { searchZhihuCandidates } = require('./adapters/zhihu/zhihuClient');
+const insightEngine = require('./core/via/insightEngine');
+const zhihuClient = require('./adapters/zhihu/zhihuClient');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
+const ROUNDUP_TITLE = /(采访|受访|问卷|盘点|合集|征集)/;
 const MAX_CANDIDATES = 10; // the model's thinking time grows with every candidate
 
 function readJson(file, fallback) {
@@ -45,7 +46,7 @@ const SAFETY_BLOCK = {
 };
 
 function isCrisis(text) {
-  return looksLikeCrisis(text);
+  return insightEngine.looksLikeCrisis(text);
 }
 
 /**
@@ -56,7 +57,7 @@ async function runReading({ dilemmaText, quickChoices = {}, behaviorTopics = [],
   if (isCrisis(dilemmaText)) return { safety: SAFETY_BLOCK };
 
   // Standard scale scores, when supplied, are the stronger evidence: keep the rules engine in charge.
-  const reading = dilemmaText.trim() && !rawScaleScores ? await readDilemma({ dilemmaText, footprint }, llm) : null;
+  const reading = dilemmaText.trim() && !rawScaleScores ? await insightEngine.readDilemma({ dilemmaText, footprint }, llm) : null;
   if (reading && reading.risk) return { safety: SAFETY_BLOCK };
 
   const diagnosis = await diagnoseViaSlice(
@@ -77,14 +78,15 @@ async function runReading({ dilemmaText, quickChoices = {}, behaviorTopics = [],
       : extractRoads(dilemmaText, { fallback: true });
   diagnosis.crossroad = { roads };
   // What we actually searched Zhihu with: the user's own words.
-  const words = queriesFromWords(dilemmaText);
+  const words = insightEngine.queriesFromWords(dilemmaText);
   if (words.length) diagnosis.zhihuSearchQueries = words;
   return { diagnosis };
 }
 
-function publicVoice(c, extra = {}) {
+function publicVoice(c, extra = {}, roadCount = 2) {
   const rawRoad = extra.road !== undefined ? Number(extra.road) : (c.road !== undefined ? Number(c.road) : -1);
-  const road = (rawRoad === 0 || rawRoad === 1) ? rawRoad : -1;
+  const maxRoads = Number.isInteger(roadCount) && roadCount >= 0 ? roadCount : 2;
+  const road = (Number.isInteger(rawRoad) && rawRoad >= 0 && rawRoad < maxRoads) ? rawRoad : -1;
   return {
     title: c.title,
     authorName: c.authorName,
@@ -110,39 +112,45 @@ function publicVoice(c, extra = {}) {
  * Branch 2. Needs only the user's words, so it can start at the same moment as branch 1.
  * @returns {Promise<{roads?: Array<string>|null, prescriptions: Array, step: object|null, sameKind: string, prescriptionSource: string}>}
  */
-async function runVoices({ dilemmaText, roads = null, footprint = null, queries = null, minVotes = 0 }, llm, cacheStore) {
+async function runVoices({ dilemmaText, roads = null, queries = null, minVotes = 0, mode = 'choice', focus = '', intent = '' }, llm, cacheStore) {
+  const isOpen = mode === 'open';
   // Fetch generously, then narrow: an answer nobody has upvoted is a weak "someone who has been there".
-  const found = await searchZhihuCandidates(queries || queriesFromWords(dilemmaText), cacheStore, 20);
+  const found = await zhihuClient.searchZhihuCandidates(queries || insightEngine.queriesFromWords(dilemmaText), cacheStore, 20);
   let candidates = found.items;
   if (minVotes > 0) {
     candidates = candidates.filter((c) => c.voteUpCount >= minVotes);
-  } else {
+  } else if (!isOpen) {
     const endorsed = candidates.filter((c) => c.voteUpCount >= 5);
     if (endorsed.length >= 6) candidates = endorsed;
   }
-  candidates = candidates.slice(0, MAX_CANDIDATES);
+  // Open mode groups what people did themselves: interview round-ups are other people's stories.
+  if (isOpen) candidates = candidates.filter((c) => !ROUNDUP_TITLE.test(c.title || ''));
+  candidates = candidates.slice(0, isOpen ? 14 : MAX_CANDIDATES);
 
-  // What the user already saved goes in front: "you collected the answer already".
-  const favs = (footprint && footprint.collections ? footprint.collections : []).filter((c) => c.excerptLong && c.excerptLong.length >= 30);
-  if (favs.length) {
-    const seen = new Set(favs.map((f) => f.url.split('?')[0]));
-    candidates = [...favs.slice(0, 4), ...candidates.filter((c) => !seen.has(c.url.split('?')[0]))].slice(0, MAX_CANDIDATES + 2);
-  }
   if (!candidates.length) {
-    return { prescriptions: [], step: null, sameKind: '', prescriptionSource: 'unavailable' };
+    return { roads: isOpen ? [] : null, prescriptions: [], step: null, sameKind: '', prescriptionSource: 'unavailable' };
   }
 
-  const targetRoads = (Array.isArray(roads) && roads.length === 2 && roads[0] && roads[1])
-    ? [String(roads[0]).trim(), String(roads[1]).trim()]
-    : extractRoads(dilemmaText, { fallback: false });
+  const targetRoads = isOpen
+    ? null
+    : ((Array.isArray(roads) && roads.length === 2 && roads[0] && roads[1])
+      ? [String(roads[0]).trim(), String(roads[1]).trim()]
+      : extractRoads(dilemmaText, { fallback: false }));
 
-  const picked = await pickVoices({ dilemmaText, candidates, roads: targetRoads }, llm);
+  const picked = await insightEngine.pickVoices({ dilemmaText, candidates, roads: targetRoads, mode, focus, intent }, llm);
   if (!picked) {
     // Rules fallback: best-voted real answers, no invented commentary.
     const top = candidates.filter((c) => !c.fromFavorites).sort((a, b) => b.voteUpCount - a.voteUpCount).slice(0, 3);
-    return { prescriptions: top.map((c) => publicVoice(c)), step: null, sameKind: '', prescriptionSource: 'zhihu_live_api' };
+    return {
+      roads: isOpen ? [] : null,
+      prescriptions: top.map((c) => publicVoice(c, {}, isOpen ? 0 : 2)),
+      step: null,
+      sameKind: '',
+      prescriptionSource: 'zhihu_live_api',
+    };
   }
 
+  const roadCount = isOpen ? (Array.isArray(picked.roads) ? picked.roads.length : 0) : 2;
   const prescriptions = picked.picks.map((p) => publicVoice(candidates[p.i], {
     road: p.road,
     choice: p.choice,
@@ -151,11 +159,11 @@ async function runVoices({ dilemmaText, roads = null, footprint = null, queries 
     regret: p.regret,
     move: p.move,
     why: p.why,
-  }));
+  }, roadCount));
   const fromIndex = picked.picks.findIndex((p) => p.i === picked.step.from);
   const src = fromIndex >= 0 ? prescriptions[fromIndex] : null;
   return {
-    roads: picked.roads || targetRoads || null,
+    roads: isOpen ? (picked.roads || []) : (picked.roads || targetRoads || null),
     prescriptions,
     sameKind: picked.sameKind,
     step: {
@@ -177,17 +185,26 @@ function rulesStep(diagnosis) {
 /**
  * Join the two branches: fill in whatever branch 2 could not produce.
  */
-function finishVoices(voices, diagnosis) {
-  const out = voices || { prescriptions: [], step: null, sameKind: '', prescriptionSource: 'unavailable' };
-  if (diagnosis && Array.isArray(out.roads) && out.roads.length === 2 && out.prescriptions.some((p) => p.outcome || p.choice)) {
-    diagnosis.crossroad = { roads: out.roads };
+function finishVoices(voices, diagnosis, { mode = 'choice' } = {}) {
+  const isOpen = mode === 'open';
+  const out = voices || { roads: isOpen ? [] : null, prescriptions: [], step: null, sameKind: '', prescriptionSource: 'unavailable' };
+  if (diagnosis) {
+    if (isOpen) {
+      if (Array.isArray(out.roads) && out.roads.length >= 1 && out.prescriptions.some((p) => p.outcome || p.choice)) {
+        diagnosis.crossroad = { roads: out.roads };
+      } else {
+        diagnosis.crossroad = { roads: [] };
+      }
+    } else if (Array.isArray(out.roads) && out.roads.length === 2 && out.prescriptions.some((p) => p.outcome || p.choice)) {
+      diagnosis.crossroad = { roads: out.roads };
+    }
   }
   if (!out.prescriptions.length && out.prescriptionSource === 'unavailable') {
     // Zhihu search unreachable: fall back to real answers harvested earlier.
     const pool = voicesPool.byStrength || {};
     const cached = [...(pool[diagnosis.overused.id] || []), ...(pool[diagnosis.suppressed.id] || [])].slice(0, 3);
     if (cached.length) {
-      out.prescriptions = cached.map((c) => publicVoice(c));
+      out.prescriptions = cached.map((c) => publicVoice(c, {}, isOpen ? 0 : 2));
       out.prescriptionSource = 'zhihu_cached_pool';
     }
   }
@@ -195,4 +212,4 @@ function finishVoices(voices, diagnosis) {
   return out;
 }
 
-module.exports = { runReading, runVoices, finishVoices, isCrisis, getPresetSlice, reloadShippedData, SAFETY_BLOCK };
+module.exports = { runReading, runVoices, finishVoices, publicVoice, isCrisis, getPresetSlice, reloadShippedData, SAFETY_BLOCK };
